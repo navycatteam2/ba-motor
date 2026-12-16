@@ -1,0 +1,281 @@
+/* Material UI inspired visual layer for the existing SmilePolicy refund flow. */
+:root{
+  --blue:#1976d2;
+  --search-color:#1976d2;
+  --ink:#1f2937;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --sidebar:#fff;
+  --sidebar-width:244px;
+}
+html{scroll-behavior:smooth}
+body{background:#f6f8fb;color:var(--ink);font-size:19px;line-height:1.45}
+header{height:64px;position:sticky;top:0;display:flex;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 1px 5px #1f29370d;z-index:15}
+.brand{display:flex;width:var(--sidebar-width);height:64px;justify-content:flex-start;padding-left:24px;background:#fff;color:#174ea6;font-size:24px;font-weight:700;letter-spacing:.1px}
+.brand::before{content:'S';display:grid;place-items:center;width:32px;height:32px;margin-right:10px;border-radius:9px;background:#1976d2;color:#fff;font:700 21px/1 'Sarabun',sans-serif}
+.toolbar{position:static;height:64px;display:flex;align-items:center;background:#fff;padding:0 28px;gap:16px;border-bottom:0}
+.toolbar-title{font-size:21px;font-weight:700;color:#1e293b}
+.menu-toggle{color:#64748b;width:40px;height:40px;border-radius:8px;min-width:40px;min-height:40px}
+.menu-toggle:hover{background:#f1f5f9;color:#1976d2}
+.user{font-size:16px;color:#475569}.user-avatar{width:32px;height:32px;background:#e3f2fd;color:#1976d2;border-radius:50%;font-size:17px}
+.layout{min-height:calc(100vh - 64px)}
+aside{width:var(--sidebar-width);min-height:calc(100vh - 64px);background:#fff;border-right:1px solid var(--border);box-shadow:2px 0 10px #1f293705;padding:16px 10px}
+.side-title{height:auto;display:block;padding:9px 15px 14px;background:transparent;color:#94a3b8;font-size:15px;font-weight:700}
+.side-item{height:auto;min-height:43px;padding:8px 15px;gap:13px;border-radius:9px;color:#475569;font-size:18px;transition:background .15s,color .15s}
+.side-item span:first-child{width:23px;color:#64748b;font-size:21px}
+.side-item .chevron{font-size:23px;color:#94a3b8}
+.side-item:hover,.side-item.active:hover{background:#eff6ff;color:#1565c0}
+.side-item.active{background:#e3f2fd;color:#1565c0;font-weight:700}
+.side-item.active span:first-child{color:#1976d2}
+main{width:calc(100% - var(--sidebar-width));max-width:none;padding:0 28px 48px}
+.crumb{height:auto;min-height:0;margin:0;padding:18px 0 6px;background:transparent;border:0;box-shadow:none;font-size:16px;color:#64748b}
+.top,#applicationView .top,#createView .top,#detailView .top{min-height:0;padding:10px 0 20px;margin:0;align-items:center}
+.top h1,#createView .top h1,#detailView .top h1{display:block;font-size:29px;font-weight:700;line-height:1.25;color:#172b4d}
+.top .sub,#listView .top .sub{display:block;font-size:16px;color:#64748b}
+#listView .top{justify-content:space-between}
+#applicationView .top .back,#createView .top .btn,#detailView .top .btn{display:inline-flex;align-items:center}
+.card{border:1px solid #e6ebf2;border-radius:13px;background:#fff;box-shadow:0 2px 10px #172b4d0a;margin-bottom:20px;overflow:hidden}
+.card-head,.document-section>.card-head,.payment-heading{margin:0;padding:16px 22px;background:#fff;border-bottom:1px solid #e9eef5;border-radius:0}
+.card-head h2,.policy-summary h2,.payment-heading h2,.document-section>.card-head h2{font-size:23px;font-weight:700;color:#1e3a5f}
+.payment-heading,.document-section>.card-head{background:#f4f9ff}
+.content,#searchForm .content,#applicationSearchForm .content,.document-section>.content{padding:22px}
+.grid,.refund-filters{gap:24px 16px}.refund-filters{row-gap:28px}
+.grid>div>label{top:-10px;left:12px;padding:0 5px;background:#fff;color:#53657a;font-size:16px;line-height:18px;font-weight:500;max-width:calc(100% - 24px)}
+#detailRequestContent .content.grid>div>label{font-size:16px;color:#64748b}
+input,select,textarea{min-height:48px;padding:9px 13px;border:1px solid #b9c5d2;border-radius:8px;background:#fff;color:#1f2937;font-size:18px;box-shadow:none;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#66788c}
+input:focus,select:focus,textarea:focus{border-color:#1976d2;outline:none;box-shadow:0 0 0 3px #1976d229}
+input[readonly]{background:#f8fafc}.grid>div:has(input[readonly])>label{background:#fff}
+textarea{padding-top:14px;min-height:88px}
+.btn{min-height:42px;padding:7px 17px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1976d2;box-shadow:none;font-size:18px;font-weight:700;line-height:1.2;transition:background .15s,box-shadow .15s,transform .15s}
+.btn:hover{background:#f1f7ff;box-shadow:0 2px 6px #1976d222}
+.btn:active{transform:translateY(1px)}
+.primary,#createBtn,#confirmSend,#requestForm>.bottom .primary,.keyword-filter .primary{background:#1976d2;color:#fff;border-color:#1976d2;box-shadow:0 2px 5px #1976d233}
+.primary:hover,#createBtn:hover,#confirmSend:hover,#requestForm>.bottom .primary:hover,.keyword-filter .primary:hover{background:#1565c0;color:#fff;border-color:#1565c0}
+#createBtn{min-height:42px;padding:8px 18px;font-size:18px}
+.keyword-filter .btn,.filter-actions .btn{min-height:48px}.actions{gap:12px;margin-top:22px}
+.ocr-button{margin-left:0;border-color:#1976d2;color:#1976d2;background:#fff}.ocr-button:hover{background:#e3f2fd}
+.ocr-recipient-tools{padding:20px 22px 0;gap:14px}.ocr-recipient-tools .hint{margin:0}
+.hint,.sub,.count,.footer,.policy-fact,#detailRequestContent .read-value{font-size:17px}
+.policy-facts{gap:16px 24px}.policy-fact{font-size:18px;line-height:1.5}.policy-fact>span:first-child{color:#64748b}
+.detail-status{border:1px solid #e6ebf2;border-left:4px solid #1976d2;border-radius:12px;padding:20px 22px;box-shadow:0 2px 10px #172b4d0a}
+.detail-status h2{font-size:22px!important}
+.table-wrap,.list-results .table-wrap{padding:0;overflow-x:auto}
+table,#listView table,.application-table,.payment-table,.document-table{border-collapse:separate;border-spacing:0;min-width:900px;box-shadow:none}
+#listView table{min-width:1080px;font-size:17px}
+th,#listView thead th,.application-table th,.payment-table th,.document-table th{background:#1976d2;color:#fff;border:0;padding:12px 14px;font-size:16px;font-weight:700;line-height:1.3;text-align:left}
+#listView td,.application-table td,.payment-table td,.document-table td,td{padding:13px 14px;border-bottom:1px solid #edf1f5;font-size:17px;line-height:1.4;vertical-align:middle}
+tbody tr:hover{background:#f8fbff}
+#listView td{white-space:normal;overflow-wrap:anywhere}
+#listView td.policy,.policy{color:#1565c0;font-weight:700;text-decoration:none}
+#listView .date-cell time{line-height:1.4}
+#listView th:nth-child(9),#listView td:nth-child(9){border-right:0}
+.footer{justify-content:flex-end;padding:14px 22px;color:#64748b;font-size:16px}
+.badge{padding:5px 10px;border-radius:999px;font-size:16px;font-weight:700;line-height:1.2}
+.pending{background:#fff3d6;color:#925f08}.success{background:#dcf5e5;color:#176a3d}.rejected{background:#fde7e9;color:#b42332}
+.eye-button,.pencil-button,.document-eye{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:#e8f2ff;color:#1976d2}
+.eye-button:hover,.pencil-button:hover,.document-eye:hover{background:#d3e8ff}
+.eye-button svg,.pencil-button svg,.document-eye svg{width:20px;height:20px}
+.scan-button{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;min-height:40px;padding:7px 17px;font-size:17px;font-weight:700}
+.scan-button:hover{background:#d2ebff}
+.document-table{min-width:760px}.document-table th,.document-table td{padding:12px 16px;font-size:17px}
+.attached-file-summary{padding:8px 20px;font-size:16px}.attached-file-summary span{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:8px;padding:6px 11px}
+.payment-checkbox{width:20px;height:20px;accent-color:#1976d2}
+.payment-total{color:#1565c0;font-size:18px}
+.link{font-size:17px;color:#1976d2}.link:hover{text-decoration:underline}
+.info{border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#275582;font-size:17px}
+.result-dialog,dialog{border-radius:14px;box-shadow:0 20px 70px #0f172a33}
+.result-actions .btn{font-size:22px;min-height:48px}
+.outline-cancel{color:#b42332;border-color:#e28a93}.outline-cancel:hover{background:#fff1f2}
+.confirm-green{background:#1976d2;border-color:#1976d2;color:#fff}.confirm-green:hover{background:#1565c0}
+.success-ok{background:#1976d2;border-color:#1976d2;color:#fff}.success-ok:hover{background:#1565c0}
+button:focus-visible,.link:focus-visible{outline:3px solid #90caf9;outline-offset:2px}
+.collapsed{--sidebar-width:64px}.collapsed .brand{font-size:0;justify-content:center;padding-left:0}.collapsed .brand::before{margin:0}.collapsed .side-title{font-size:0}.collapsed .side-title:before{content:' ';font-size:0}.collapsed .side-item{font-size:0;justify-content:center;padding:9px 0}.collapsed .side-item span:first-child{font-size:22px}
+@media(max-width:1100px){:root{--sidebar-width:210px}.side-item{font-size:16px;padding:7px 10px}.grid,.dl{grid-template-columns:repeat(2,minmax(0,1fr))}.refund-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.keyword-filter{grid-column:2}.filter-actions{grid-column:1/-1;grid-row:4;justify-content:flex-end}}
+@media(max-width:700px){
+  header{height:58px}.brand{display:none}.toolbar{height:58px;padding:0 16px}.toolbar-title{font-size:19px}.menu-toggle{display:none}.user{display:none}
+  .layout{min-height:calc(100vh - 58px)}aside{display:none}main{width:100%;padding:0 14px 28px}.crumb{margin:0;padding:14px 0 2px;font-size:15px}
+  .top,#applicationView .top,#createView .top,#detailView .top{padding:12px 0 18px;min-height:0;gap:12px}.top h1,#createView .top h1,#detailView .top h1{font-size:24px}.top .sub{font-size:15px}
+  .top .btn{min-height:40px}.card{border-radius:11px;margin-bottom:16px}.card-head,.document-section>.card-head{padding:14px 16px}.content,#searchForm .content,#applicationSearchForm .content,.document-section>.content{padding:20px 16px}
+  .grid,.refund-filters,.application-filters,#requestForm .content.grid,#detailRequestContent .content.grid{grid-template-columns:1fr;gap:23px}
+  .refund-filters>div,.application-filters>div:first-child,.application-filters .keyword-filter{grid-column:1;grid-row:auto}.keyword-filter{grid-column:1;grid-row:auto}.filter-actions{grid-column:1;grid-row:auto;justify-content:flex-end}
+  .policy-facts{grid-template-columns:1fr}.policy-fact{grid-template-columns:minmax(105px,1fr) minmax(0,1.2fr)}
+  .card-head h2,.policy-summary h2,.payment-heading h2,.document-section>.card-head h2{font-size:21px}
+  .ocr-recipient-tools{padding:16px 16px 0}.ocr-recipient-tools .hint{width:100%}
+  .detail-status{flex-direction:column;align-items:flex-start}.bottom{flex-wrap:wrap}.result-dialog{border-radius:18px}
+}
+
+/* Restore the original SmilePolicy button and navigation colors. */
+:root{--search-color:#007bb8;--sidebar:#075a99}
+.brand{background:#104f80;color:#fff}
+.brand::before{background:#007bb8}
+aside{background:var(--sidebar);border-right:0}
+.side-title{background:#104f80;color:#fff}
+.side-item,.side-item span:first-child,.side-item .chevron{color:#fff}
+.side-item:hover,.side-item.active,.side-item.active:hover{background:#126aa6;color:#fff}
+.side-item.active span:first-child{color:#fff}
+.btn{color:#222}
+.btn:hover{background:#f5f5f5;color:#222}
+.primary,.keyword-filter .primary{background:#007bb8;border-color:#007bb8;color:#fff}
+.primary:hover,.keyword-filter .primary:hover{background:#006da2;border-color:#006da2;color:#fff}
+#createBtn{background:#388b3d;border-color:#388b3d;color:#fff}
+#createBtn:hover{background:#2e7733;border-color:#2e7733;color:#fff}
+#requestForm>.bottom .primary,.scan-button{background:#01a4e5;border-color:#01a4e5;color:#fff}
+#requestForm>.bottom .primary:hover,.scan-button:hover{background:#008bc7;border-color:#008bc7;color:#fff}
+.ocr-button{border-color:#0083c3;color:#006ba2;background:#fff}
+.ocr-button:hover{background:#eaf7fc;color:#006ba2}
+.pencil-button{background:#fff2cd;color:#ffc02c}
+.pencil-button:hover{background:#ffedba;color:#ffc02c}
+.eye-button{background:#dcf2ff;color:#0083c3}
+.eye-button:hover{background:#cbeaff;color:#0083c3}
+.document-eye{background:transparent;color:#0083c3}
+.document-eye:hover{background:#e8f4fc;color:#0083c3}
+.outline-cancel{background:#fff;color:#dd4a24;border-color:#dd4a24}
+.outline-cancel:hover{background:#fff5f1;color:#dd4a24}
+.confirm-green{background:#398d40;color:#fff;border-color:#398d40}
+.confirm-green:hover{background:#2f7736;color:#fff;border-color:#2f7736}
+.success-ok{background:#02a4e7;color:#fff;border-color:#02a4e7}
+.success-ok:hover{background:#008ac4;color:#fff;border-color:#008ac4}
+th,#listView thead th,.application-table th,.payment-table th,.document-table th{background:var(--search-color)}
+
+/* Refund landing page follows the existing policy-search template. */
+.crumb{display:flex;align-items:center;min-height:60px;margin:0 -28px;padding:16px 28px;background:#fff;color:#172b3c;border-bottom:1px solid #dedede;box-shadow:0 3px 5px #0002;font-size:18px}
+#listView .top{justify-content:flex-end;padding:20px 0 16px}
+#listView #searchForm{margin-bottom:0;border-radius:5px 5px 0 0;border-bottom:0;box-shadow:none}
+#listView #searchForm .content{padding:28px 16px 24px}
+#listView .refund-filters{grid-template-columns:minmax(190px,1fr) minmax(190px,1fr) minmax(190px,1fr);gap:34px 20px}
+#listView .status-filter{grid-column:1;grid-row:1}
+#listView .from-filter{grid-column:1;grid-row:2}
+#listView .to-filter{grid-column:2;grid-row:2}
+#listView .field-filter{grid-column:1;grid-row:3}
+#listView .keyword-filter{grid-column:2 / -1;grid-row:3;gap:24px}
+#listView input,#listView select{border-radius:4px}
+#listView .keyword-filter .btn{min-width:140px;border-radius:4px}
+#listView .list-results{border-top:0;border-radius:0 0 5px 5px;box-shadow:0 2px 5px #00000012}
+#listView .list-results .table-wrap{padding:8px 16px 0}
+#listView thead th{padding:20px 14px;text-align:center;font-weight:700}
+#listView td{padding:20px 14px}
+#listView table{min-width:1500px;table-layout:fixed}
+#listView th:nth-child(1){width:160px}
+#listView th:nth-child(2),#listView th:nth-child(3){width:180px}
+#listView th:nth-child(4){width:90px}
+#listView th:nth-child(5){width:190px}
+#listView th:nth-child(6){width:110px}
+#listView th:nth-child(7),#listView th:nth-child(9){width:130px}
+#listView th:nth-child(8){width:170px}
+#listView th:nth-child(10){width:60px}
+@media(max-width:900px){
+  #listView .refund-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 12px}
+  #listView .keyword-filter{gap:12px}
+  #listView .keyword-filter .btn{min-width:90px}
+}
+@media(max-width:700px){
+  #listView .top{padding:16px 0}
+  #listView #searchForm .content{padding:24px 16px}
+  #listView .refund-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  #listView .status-filter{grid-column:1 / -1;grid-row:1}
+  #listView .from-filter{grid-column:1;grid-row:2}
+  #listView .to-filter{grid-column:2;grid-row:2}
+  #listView .field-filter{grid-column:1 / -1;grid-row:3}
+  #listView .keyword-filter{grid-column:1 / -1;grid-row:4}
+}
+
+#refundNav>span:first-child{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+#refundNav svg{width:23px;height:23px;display:block}
+
+@media(max-width:700px){.crumb{margin:0 -14px;padding:14px 16px;min-height:54px;font-size:17px}}
+
+#listView .eye-button{border-radius:50%;width:38px;height:38px;padding:0;flex-shrink:0}
+
+#applicationView{padding-top:24px}
+
+#applicationRows .badge{display:inline-block;max-width:100%;padding:5px 10px;border-radius:999px;font-size:16px;font-weight:700;line-height:1.6;text-align:center;white-space:normal}
+#applicationRows .pencil-button{width:38px;height:38px;border-radius:50%;padding:0;flex-shrink:0}
+
+.application-table{min-width:1400px;table-layout:fixed}
+.application-table th:nth-child(1){width:160px}
+.application-table th:nth-child(2),.application-table th:nth-child(3){width:180px}
+.application-table th:nth-child(4){width:90px}
+.application-table th:nth-child(5){width:200px}
+.application-table th:nth-child(6){width:120px}
+.application-table th:nth-child(7){width:190px}
+.application-table th:nth-child(8){width:210px}
+.application-table th:nth-child(9){width:70px}
+#applicationRows .badge{white-space:nowrap;max-width:none}
+
+#createView{padding-top:24px}
+#amount:disabled{background:#f0f2f5;color:#53657a;border-color:#cbd5e1;opacity:1;cursor:not-allowed;-webkit-text-fill-color:#53657a}
+#requestForm .field-invalid{border:1px solid #d32f2f!important;box-shadow:0 0 0 1px #d32f2f}
+#requestForm .field-invalid:focus{box-shadow:0 0 0 3px #d32f2f24}
+#requestForm .grid>div:has(.field-invalid)>label{color:#d32f2f}
+
+#listView .date-value{position:absolute;inset:1px 40px 1px 1px;display:flex;align-items:center;padding-left:12px;background:#fff;color:#1f2937;border-radius:3px;pointer-events:none;font-size:18px;line-height:1.4;white-space:nowrap}
+#qFrom::-webkit-datetime-edit,#qTo::-webkit-datetime-edit{opacity:0}
+
+#createBtn,#requestForm>.bottom .primary{width:150px;min-width:150px;height:44px;min-height:44px;padding:8px 18px;font-size:18px;line-height:1.2;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+#paymentRows .payment-checkbox:disabled{opacity:1;cursor:not-allowed}
+
+#calculationHint.annual-estimate-warning{color:#d32f2f}
+
+#confirmSend{background:#398d40;border-color:#398d40;color:#fff}
+#confirmSend:hover{background:#2f7736;border-color:#2f7736;color:#fff}
+#confirmSummary{white-space:pre-line;line-height:1.6}
+
+.brand::before,.collapsed .brand::before{content:none;display:none}
+
+/* Refund filters and manual annual amount */
+#listView .branch-filter{grid-column:2;grid-row:1}
+#applicationSearchForm.plate-search .application-filters{grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) minmax(280px,1.8fr);align-items:end}
+#applicationSearchForm.plate-search .application-province{grid-column:2;grid-row:1}
+#applicationSearchForm.plate-search .keyword-filter{grid-column:3;grid-row:1}
+@media(max-width:1100px){#applicationSearchForm.plate-search .application-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#applicationSearchForm.plate-search .keyword-filter{grid-column:1/-1;grid-row:2}}
+@media(max-width:700px){#listView .status-filter{grid-column:1;grid-row:1}#listView .branch-filter{grid-column:2;grid-row:1}#applicationSearchForm.plate-search .application-filters{grid-template-columns:1fr}#applicationSearchForm.plate-search .application-filters>div{grid-column:1;grid-row:auto}}
+
+/* Keep reading and keyboard order aligned with the filters. */
+#listView .branch-filter{grid-column:1;grid-row:1}
+#listView .status-filter{grid-column:2;grid-row:1}
+#applicationSearchForm.plate-search .application-filters{grid-template-columns:minmax(180px,245px) minmax(0,1fr)}
+#applicationSearchForm.plate-search .keyword-filter{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,1fr) auto;align-items:end}
+#applicationSearchForm.plate-search .application-province{grid-column:2;grid-row:1;min-width:0}
+#applicationSearchForm.plate-search .keyword-filter>input{grid-column:1;grid-row:1}
+#applicationSearchForm.plate-search .keyword-filter>.btn{grid-column:3;grid-row:1}
+@media(max-width:1000px){#applicationSearchForm.plate-search .application-filters{grid-template-columns:1fr}#applicationSearchForm.plate-search .keyword-filter{grid-column:1;grid-row:2}}
+@media(max-width:700px){#listView .branch-filter{grid-column:1;grid-row:1}#listView .status-filter{grid-column:2;grid-row:1}#applicationSearchForm.plate-search .keyword-filter{grid-template-columns:minmax(0,1fr);gap:23px}#applicationSearchForm.plate-search .keyword-filter>input{grid-column:1;grid-row:1}#applicationSearchForm.plate-search .keyword-filter>.application-province{grid-column:1;grid-row:2}#applicationSearchForm.plate-search .keyword-filter>.btn{grid-column:1;grid-row:3;justify-self:end}}
+
+/* Annual refunds are edited per paid coverage year; total is derived. */
+.annual-refund-cell{min-width:190px}.annual-refund-input{width:160px;min-width:140px;text-align:right;font-variant-numeric:tabular-nums}.annual-refund-input:disabled{background:#f1f5f9;color:#64748b;opacity:1;-webkit-text-fill-color:#64748b;cursor:not-allowed}.annual-refund-cell .hint{font-size:14px;white-space:nowrap}
+
+/* Payment history: one consistent six-column layout for entry and detail. */
+.payment-table-wrap{margin-top:0;border:1px solid #e4eaf0;border-radius:10px;overflow:auto}
+.payment-table-wrap .payment-table{width:100%;min-width:780px;table-layout:fixed;margin:0;border:0}
+.payment-table-wrap .payment-table th{font-size:15px;font-weight:600;padding:16px 18px;line-height:1.5;text-align:left;white-space:nowrap;border-radius:0}
+.payment-table-wrap .payment-table th:first-child{width:7%;text-align:center;padding-left:12px;padding-right:12px}
+.payment-table-wrap .payment-table th:nth-child(2){width:22%}
+.payment-table-wrap .payment-table th:nth-child(3){width:23%}
+.payment-table-wrap .payment-table th:nth-child(n+4){width:16%;text-align:right}
+.payment-table-wrap .payment-table td{height:78px;padding:16px 18px;font-size:16px;line-height:1.5;border-bottom:1px solid #e9eef3;background:#fff}
+.payment-table-wrap .payment-table td:first-child{text-align:center;padding-left:12px;padding-right:12px}
+.payment-table-wrap .payment-table td:nth-child(2){color:#244761;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.payment-table-wrap .payment-table td:nth-child(3){font-variant-numeric:tabular-nums}
+.payment-table-wrap .payment-table td:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.payment-table-wrap .payment-table tr:last-child td{border-bottom:0}
+.payment-table-wrap .payment-table .payment-unavailable td{background:#f7f9fb;color:#7b8796}
+.payment-table-wrap .payment-unavailable-note{display:table;margin-top:6px;font-size:13px;line-height:1.5;color:#748091}
+.payment-table-wrap .payment-checkbox{appearance:none;-webkit-appearance:none;position:relative;display:inline-block;vertical-align:middle;width:19px;height:19px;min-height:0;margin:0;padding:0;border:1.5px solid #c5cfd9;border-radius:4px;background:#fff;opacity:1;cursor:not-allowed}
+.payment-table-wrap .payment-checkbox:checked{background:var(--search-color);border-color:var(--search-color)}
+.payment-table-wrap .payment-checkbox:checked::after{content:"";position:absolute;width:5px;height:9px;left:5px;top:2px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.payment-table-wrap .annual-refund-cell{min-width:0;white-space:normal!important}
+.payment-table-wrap .annual-refund-input{width:100%;min-width:0;max-width:170px;margin-left:auto;font-size:16px}
+.payment-table-wrap .annual-refund-cell .hint{font-size:13px;white-space:normal;font-weight:400;margin-top:6px}
+
+/* UI-03 recipient fields follow the form's reading and keyboard order. */
+#requestForm #recipientSection .recipient-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#recipientSection .recipient-grid>.wide{grid-column:1/-1}
+#requestForm #recipientSection .recipient-grid>div:nth-child(2){grid-column:1;grid-row:2}
+#requestForm #recipientSection .recipient-grid>div:nth-child(3){grid-column:2;grid-row:2}
+#requestForm #recipientSection .recipient-grid>div:nth-child(4){grid-column:1;grid-row:3}
+#requestForm #recipientSection .recipient-grid>div:nth-child(5){grid-column:2;grid-row:3}
+#requestForm #recipientSection .recipient-grid>div:nth-child(6){grid-column:1/span 2;grid-row:4}
+#recipientSection .ocr-recipient-tools{padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0}
+#recipientSection .ocr-recipient-tools .hint{flex:1 1 240px;min-width:0}
+@media(max-width:700px){#requestForm #recipientSection .recipient-grid{grid-template-columns:minmax(0,1fr)}#requestForm #recipientSection .recipient-grid>div:nth-child(n+2){grid-column:1;grid-row:auto}}
