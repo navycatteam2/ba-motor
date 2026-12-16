@@ -1,0 +1,39 @@
+.application-link{color:#0089cf;text-decoration:none;font-weight:500}
+.application-link:hover{text-decoration:underline}
+.application-link:focus-visible{outline:2px solid #0089cf;outline-offset:3px;border-radius:2px}
+#policyView .policy-summary .card-head{background:white;color:#172b3c}
+#policyView .policy-summary .card-head h2{font-size:20px;font-weight:600}
+.policy-detail-tabs{display:flex;overflow-x:auto;gap:4px;margin:16px 16px 0;border-bottom:1px solid #00a0e9;scrollbar-width:thin}
+.policy-detail-tabs button{flex:0 0 auto;border:0;border-bottom:3px solid transparent;background:white;color:#69747f;padding:13px 16px;font:inherit;font-size:14px;white-space:nowrap}
+.policy-detail-tabs button[aria-selected="true"]{color:#0089cf;border-bottom-color:#0089cf;font-weight:600}
+.policy-detail-tabs button:focus-visible{outline:2px solid #0089cf;outline-offset:-3px}
+.policy-section-heading{font-size:19px;font-weight:500;background:#cef0ff;color:#172b3c;padding:7px 12px;margin:0 0 20px}
+.policy-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px;margin:0;padding:0 12px 12px}
+.policy-detail-grid>div{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.2fr);gap:12px}
+.policy-detail-grid dt{color:#7b858f}.policy-detail-grid dd{margin:0;overflow-wrap:anywhere}
+.policy-activity-timeline{list-style:none;margin:20px 0 6px;padding:0;max-width:1120px}
+.policy-log-entry{display:grid;grid-template-columns:250px 28px minmax(0,1fr);gap:0;min-height:72px;margin:0;padding:0;font-size:16px;line-height:1.6}
+.policy-log-meta{text-align:right;color:#78838e;padding:0 10px 24px 0;overflow-wrap:anywhere}
+.policy-log-meta time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.policy-log-spine{position:relative;display:flex;justify-content:center}
+.policy-log-spine:after{content:"";position:absolute;top:24px;bottom:0;left:50%;width:1px;background:#00a8eb}
+.policy-log-spine span{display:block;position:relative;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#00a8eb;z-index:1}
+.policy-log-entry:last-child .policy-log-spine:after{display:none}
+.policy-log-content{display:grid;grid-template-columns:minmax(160px,1fr) minmax(130px,210px);gap:10px 24px;padding:0 0 24px 8px;align-items:start;color:#172b3c}
+.policy-log-action{font-size:16px;color:#111}
+.policy-log-link{display:inline-flex;align-items:center;min-height:28px;width:fit-content;font-size:16px;color:#009fe3;text-decoration:none}
+.policy-log-link:hover{text-decoration:underline}
+.policy-log-link:focus-visible{outline:2px solid #0089cf;outline-offset:3px}
+.policy-log-details{min-width:0}
+.policy-log-details summary{display:flex;align-items:center;gap:6px;list-style:none;color:#009fe3;cursor:pointer;font-weight:400;font-size:16px;min-height:28px;width:fit-content}
+.policy-log-details summary::-webkit-details-marker{display:none}
+.policy-log-details summary:hover{text-decoration:underline}
+.policy-log-details summary:focus-visible{outline:2px solid #0089cf;outline-offset:3px}
+.policy-log-details[open] summary svg{transform:rotate(180deg)}
+.policy-log-details dl{margin:12px 0 0;padding:0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.policy-log-details dt{color:#78838e;margin-top:9px}.policy-log-details dd{margin:0;color:#172b3c}
+@media(max-width:900px){.policy-log-entry{grid-template-columns:190px 24px minmax(0,1fr)}.policy-log-content{grid-template-columns:minmax(0,1fr);gap:6px}.policy-log-meta{font-size:14px}.policy-log-action,.policy-log-details summary{font-size:15px}.policy-log-details dl{max-width:360px}}
+@media(max-width:480px){.policy-log-entry{grid-template-columns:135px 20px minmax(0,1fr)}.policy-log-meta{font-size:13px;padding-right:4px}.policy-log-meta time{white-space:normal}.policy-log-content{padding-left:6px}.policy-activity-timeline{margin-top:12px}}
+.policy-save-error{position:fixed;z-index:30;bottom:20px;left:50%;transform:translateX(-50%);width:min(700px,calc(100% - 32px));background:#fff1f0}
+@media(max-width:1100px){.policy-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.policy-detail-grid{grid-template-columns:1fr;gap:18px}.policy-detail-tabs{margin:10px 8px 0}.policy-detail-tabs button{padding:12px;font-size:14px}.policy-detail-grid>div{grid-template-columns:minmax(110px,1fr) minmax(0,1.2fr)}}
