@@ -349,6 +349,29 @@ header{border-bottom:1px solid #e0e0e0}
 @media(max-width:1000px){#view .policy,#view .tabs{margin-inline:10px}#view .policy .pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#view .policy .pairs{grid-template-columns:minmax(0,1fr)}.detailTabShell{grid-template-columns:28px minmax(0,1fr) 28px} #panel .detailTop{right:12px;bottom:12px}}
 
+/* Motor work-transfer form: isolated from all other screens. */
+#view[data-page="transfer"] .work-card{margin:0 0 16px;padding:0;border-radius:3px;overflow:visible}
+.work-summary{padding:22px 20px 28px}
+.work-summary h3{font-size:17px;margin:0 0 20px;padding-bottom:5px;border-bottom:2px solid #e2e2e2}
+.work-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px}
+.work-fact{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:baseline;overflow-wrap:anywhere}
+.work-fact span,.work-mute{color:#667783}
+.work-band{margin:0;padding:8px 10px;background:#d8f7fb;font-size:14px;font-weight:600;color:#213642}
+.work-person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:12px 24px 6px}
+.work-person label{display:block;min-width:0}
+.work-person input,.work-person select{width:100%;min-width:0}
+.work-person small{display:block;color:#667783;margin-top:4px}
+.work-readout{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,3fr);align-items:center;gap:12px}
+.work-note{display:grid;grid-template-columns:1fr 4fr 1fr;gap:12px;padding:18px 15px 12px;align-items:start}
+.work-note textarea{width:100%;min-height:58px;resize:vertical;padding:8px;border:1px solid #aab9c1;border-radius:3px;font:inherit}
+.work-note small{display:block;text-align:right;color:#667783}
+.work-doc{padding:14px 12px 22px;overflow:auto}
+.work-doc button.scan-transfer{background:#a4eafa;color:#153344;min-width:76px}
+.work-required{color:#a22922}
+.work-actions{display:flex;justify-content:flex-end;gap:12px;padding:6px 0 14px}
+@media(max-width:1050px){.work-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.work-facts,.work-person,.work-note{grid-template-columns:1fr}.work-person{padding:10px 12px}}
+
 </style>
 <aside id="nav"></aside><div id="shade" onclick="toggleNav()"></div>
 <main><header><button aria-label="เมนู" onclick="toggleNav()"></button><div id="heading"></div><div class="aux" id="tools"></div></header><footer id="crumb"></footer><div id="view"></div></main>
@@ -390,6 +413,7 @@ function render(){
  $('view').className=''
  if(!location.hash.startsWith('#detail/'))window.scrollTo(0,0)
  $('popup').close()
+ if(location.hash.startsWith('#transfer/'))return renderWorkTransfer()
  if(location.hash.startsWith('#edit/'))return editor()
  if(location.hash.startsWith('#detail/'))return detail()
  current=location.hash?Number(location.hash.slice(1)):0
@@ -433,6 +457,7 @@ function render(){
  $('filters').onsubmit=e=>{e.preventDefault();lookup(e.submitter)}
 
  if(current===0&&restore){$('filters').querySelectorAll('select').forEach((e,i)=>e.selectedIndex=savedSelect[i]||0);$('filters').querySelector('input').value=lastQuery;restore=false;lookup()}
+ if(current===2&&transferQuery){$('filters').querySelector('input').value=transferQuery;lookup()}
  if(upload)upload5()
 }
 function pick(btn){
@@ -513,7 +538,9 @@ const resultCols=['เลขที่ Application','ชื่อ-สกุลผ
 function lookup(submitter){
  const f=$('filters'),q=(f.querySelector('input:not([type=checkbox]):not([value*="/"])')?.value||'').trim().toLowerCase()
  const sel=label=>f.querySelector('select[aria-label="'+label+'"]')?.value||'ทั้งหมด'
+ if(current===2&&!q)transferQuery=''
  if((current===0||current===2)&&!q){$('results')?.remove();return}
+ if(current===2)transferQuery=f.querySelector('input').value.trim()
  const fieldName=sel('ค้นหาจาก')
  if(current===0){lastQuery=q;savedSelect=Array.from(f.querySelectorAll('select'),e=>e.selectedIndex)}previous=current
  const subset=records.filter((r,i)=>{
@@ -539,7 +566,67 @@ function lookup(submitter){
  else f.insertAdjacentHTML('afterend',result)
  if(current===3)f.querySelector('.item:last-of-type button').disabled=!rows.length
 }
+const workEmployees=Object.freeze([
+ {code:'DEMO-01',name:'ผู้แทนตัวอย่าง 1',branch:'สำนักงานใหญ่',car:'000'},
+ {code:'DEMO-02',name:'ผู้แทนตัวอย่าง 2',branch:'สาขาขอนแก่น',car:'101'},
+ {code:'DEMO-03',name:'ผู้แทนตัวอย่าง 3',branch:'สาขานครปฐม',car:'102'}
+])
+let transferQuery=''
+const workEmployee=code=>workEmployees.find(e=>e.code===code)
+const workName=code=>{const e=workEmployee(code);return e?e.code+' - '+e.name:'-'}
+function workPicker(id,label,selected,field,required){
+ const options=workEmployees.map(e=>'<option value="'+e.code+'"'+(e.code===selected?' selected':'')+'>'+esc(workName(e.code))+'</option>').join('')
+ return '<div class="work-person"><label for="'+id+'">'+label+(required?' <b class="work-required">*</b>':'')+'<select id="'+id+'"'+(required?' required':'')+'><option value="">กรุณาเลือก</option>'+options+'</select><small>คำค้นหา : รหัสพนักงาน / ชื่อ-นามสกุล</small><input id="'+id+'Filter" type="search" aria-label="ค้นหา'+label+'" placeholder="ค้นหารหัสหรือชื่อ"></label><div class="work-readout"><span class="work-mute">'+field+'</span><span id="'+id+'Read"></span></div></div>'
+}
+function renderWorkTransfer(){
+ const idxText=location.hash.slice('#transfer/'.length),idx=Number(idxText),r=/^\d+$/.test(idxText)?records[idx]:null
+ if(!r){location.hash='2';return}
+ current=2;const view=$('view'),title=pages[2]
+ view.dataset.page='transfer';$('heading').textContent=$('crumb').textContent=title;document.title=title+' | SmilePolicy'
+ document.querySelectorAll('aside a:not(.brand)').forEach(a=>a.classList.toggle('active',a.hash==='#2'))
+ const owner=r.workOwner||'DEMO-01',car=r.workCar||'',ref=r.workReferral||''
+ const facts=[
+ ['เลขที่ Application',r.id],['สถานะ',r.status],['วันที่ยกเลิก',r.cancel],
+ ['บริษัทประกัน',company],['ผลการคัดกรองสาขา','-'],['จังหวัดผู้ชำระเบี้ย',r.province],
+ ['แผน',r.plan],['ประเภทการชำระ',r.payment],['เบี้ย',r.premium+' บาท'],
+ ['วันที่เริ่มคุ้มครอง',r.start],['วันที่สิ้นสุดคุ้มครอง',r.end],['อายุกรมธรรม์',r.payment==='รายปี'?'1 ปี':'-'],
+ ['ชื่อผู้เอาประกัน',r.name],['เลขบัตรประชาชนผู้เอาประกัน','-'],['เบอร์โทรศัพท์ผู้เอาประกัน','-'],
+ ['ชื่อผู้ชำระเบี้ย',r.payer],['เลขบัตรประชาชนผู้ชำระเบี้ย','-'],['เบอร์โทรศัพท์ผู้ชำระเบี้ย','-'],
+ ['ผู้แทน',workName(owner)+' (คงอยู่)'],['สาขาผู้แทน',workEmployee(owner)?.branch||'-'],['เบอร์โทรศัพท์ผู้แทน','-'],
+ ['เจ้าของรถม้าลาย',workName(car)],['เบอร์รถ',workEmployee(car)?.car||'000']]
+ const factsHtml=facts.map(([k,v])=>'<div class="work-fact"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')
+ const files=[...(r.workFiles||[])]
+ view.innerHTML='<section class="work-card"><div class="work-summary"><h3>ข้อมูลกรมธรรม์</h3><div class="work-facts">'+factsHtml+'</div></div></section>'+
+ '<form id="workForm"><section class="work-card"><h3 class="work-band">ข้อมูลเจ้าของผลงานใหม่</h3>'+workPicker('workOwner','ผู้แทน',owner,'สาขา',true)+
+ '<h3 class="work-band">รถม้าลาย (ใหม่)</h3>'+workPicker('workCar','ผู้แทนรถม้าลาย',car,'เบอร์รถ',false)+
+ '<h3 class="work-band">ผู้ชี้เป้า</h3>'+workPicker('workRef','ผู้ชี้เป้า',ref,'สาขา',false)+'</section>'+
+ '<section class="work-card"><h3 class="work-band">หมายเหตุ</h3><div class="work-note"><label class="work-mute" for="workNote">ระบุหมายเหตุ <b class="work-required">*</b></label><div><textarea id="workNote" required maxlength="1000">'+esc(r.workNote||'')+'</textarea><small id="workCount"></small></div></div></section>'+
+ '<section class="work-card"><h3 class="work-band">สแกนเอกสาร</h3><div class="work-doc"><table><thead><tr><th>รหัสเอกสาร</th><th>ประเภท</th><th>สแกนเอกสาร</th><th>จำนวนเอกสาร</th><th>รายละเอียด</th></tr></thead><tbody><tr><td>DOC-DEMO-'+r.n+'</td><td>บันทึกข้อความชี้แจงโยกย้ายผลงาน</td><td><button id="workScan" class="scan-transfer" type="button">SCAN</button><input id="workFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" multiple hidden></td><td id="workFileCount">'+files.length+'</td><td><button id="workFiles" class="eye" type="button" aria-label="ดูรายละเอียดเอกสาร">'+icon(9)+'</button></td></tr></tbody></table></div></section>'+
+ '<div class="work-actions"><button type="button" onclick="location.hash=\'2\'">ย้อนกลับ</button><button class="primary" type="submit">บันทึก</button></div></form>'
+ for(const [id,key] of [['workOwner','branch'],['workCar','car'],['workRef','branch']]){
+  const select=$(id),read=$(id+'Read'),filter=$(id+'Filter')
+  select.onchange=()=>{read.textContent=workEmployee(select.value)?.[key]||''};select.onchange()
+  filter.oninput=()=>{const q=filter.value.trim().toLowerCase();Array.from(select.options).forEach(o=>{o.hidden=!!o.value&&o.value!==select.value&&!o.textContent.toLowerCase().includes(q)})}
+ }
+ const note=$('workNote')
+ note.oninput=()=>{$('workCount').textContent=note.value.length+'/1000';note.setCustomValidity('')};note.oninput()
+ $('workScan').onclick=()=>$('workFile').click()
+ $('workFile').onchange=e=>{for(const f of e.target.files){if(['image/png','image/jpeg','image/webp','application/pdf'].includes(f.type))files.push(f)}$('workFileCount').textContent=String(files.length);e.target.value=''}
+ $('workFiles').onclick=()=>modal('รายละเอียดเอกสาร',files.length?'<ul>'+files.map(f=>'<li>'+esc(f.name)+'</li>').join('')+'</ul>':'<p>ยังไม่มีเอกสาร</p>')
+ $('workForm').onsubmit=e=>{
+  e.preventDefault()
+  if(!note.value.trim()){note.setCustomValidity('กรุณาระบุหมายเหตุ');note.reportValidity();return}
+  const ownerNext=$('workOwner').value,carNext=$('workCar').value,refNext=$('workRef').value,why=note.value.trim()
+  modal('ยืนยันบันทึกการโยกผลงาน','<p>เลขที่ Application: '+esc(r.id)+'</p><p>ผู้แทน: '+esc(workName(ownerNext))+'</p><p>ผู้ชี้เป้า: '+esc(workName(refNext))+'</p><div class="actions">'+closeBtn+'<button type="button" class="primary" id="workConfirm">ยืนยัน</button></div>')
+  $('workConfirm').onclick=()=>{
+   Object.assign(r,{workOwner:ownerNext,workCar:carNext,workReferral:refNext,workNote:why,workFiles:files,agent:workName(ownerNext)})
+   logChange('โยกผลงานคิดค่าตอบแทน · '+why,r);$('popup').close();location.hash='2'
+  }
+ }
+}
+
 function requestLocal(i){
+ if(current===2){location.hash='transfer/'+i;return}
  const r=records[i],name=pages[current]||screens[current].title
  modal(name,'<p>'+r.id+'</p><input id="requestValue" placeholder="'+(current===2?'ผู้รับผลงาน':current===1||current===15?'ชื่อผู้ขับขี่':'เหตุผล')+'" ><p>'+action('ยืนยัน','confirmLocal('+i+')')+'</p>')
 }
