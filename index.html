@@ -349,33 +349,50 @@ header{border-bottom:1px solid #e0e0e0}
 @media(max-width:1000px){#view .policy,#view .tabs{margin-inline:10px}#view .policy .pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#view .policy .pairs{grid-template-columns:minmax(0,1fr)}.detailTabShell{grid-template-columns:28px minmax(0,1fr) 28px} #panel .detailTop{right:12px;bottom:12px}}
 
-/* Motor work-transfer form: isolated from all other screens. */
-#view[data-page="transfer"] .work-card{margin:0 0 16px;padding:0;border-radius:3px;overflow:visible}
-.work-summary{padding:22px 20px 28px}
-.work-summary h3{font-size:17px;margin:0 0 20px;padding-bottom:5px;border-bottom:2px solid #e2e2e2}
-.work-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px}
-.work-fact{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:baseline;overflow-wrap:anywhere}
-.work-fact span,.work-mute{color:#667783}
-.work-band{margin:0;padding:8px 10px;background:#d8f7fb;font-size:14px;font-weight:600;color:#213642}
-.work-person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:12px 24px 6px}
-.work-person label{display:block;min-width:0}
-.work-person input,.work-person select{width:100%;min-width:0}
-.work-person small{display:block;color:#667783;margin-top:4px}
-.work-readout{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,3fr);align-items:center;gap:12px}
-.work-note{display:grid;grid-template-columns:1fr 4fr 1fr;gap:12px;padding:18px 15px 12px;align-items:start}
-.work-note textarea{width:100%;min-height:58px;resize:vertical;padding:8px;border:1px solid #aab9c1;border-radius:3px;font:inherit}
-.work-note small{display:block;text-align:right;color:#667783}
-.work-doc{padding:14px 12px 22px;overflow:auto}
-.work-doc button.scan-transfer{background:#a4eafa;color:#153344;min-width:76px}
-.work-required{color:#a22922}
-.work-actions{display:flex;justify-content:flex-end;gap:12px;padding:6px 0 14px}
-@media(max-width:1050px){.work-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.work-facts,.work-person,.work-note{grid-template-columns:1fr}.work-person{padding:10px 12px}}
-
+/* Layout of the work transfer reference; contained inside the transfer form. */
+#view .work-search{margin:14px 0;padding:15px 18px 10px;background:#fff;border-radius:3px;box-shadow:0 1px 2px #0003}
+#workSearchForm{display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(100px,13%);align-items:center;gap:14px}
+#workSearchForm input{width:100%;min-width:0}
+#workSearchStatus{margin:7px 0 0;font-size:13px;color:#344c5a}
+#workSearchStatus:empty{display:none}
+@media(max-width:670px){#workSearchForm{grid-template-columns:minmax(0,1fr) auto;gap:8px}#workSearchForm label{grid-column:1/-1}}
+#workTransferBody{margin-top:12px;color:#253238}
+#workTransferBody .work-card{margin:0 0 14px;padding:0;border:0;border-radius:3px;box-shadow:0 1px 2px #0004;background:#fff}
+#workTransferBody .work-summary{padding:22px 18px 29px}
+#workTransferBody .work-summary h3{font-size:16px;font-weight:500;margin:0 0 20px 16px;padding-bottom:4px;border-bottom:2px solid #e2e2e2}
+#workTransferBody .work-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#workTransferBody .work-fact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;overflow-wrap:anywhere;min-height:27px;padding:3px 0;font-size:13px}
+#workTransferBody .work-fact b{font-weight:400}
+#workTransferBody .work-fact span,#workTransferBody .work-mute{color:#6b7378}
+#workTransferBody .work-band{margin:0;padding:6px 8px;background:#d8f7fb;font-size:13px;font-weight:600;color:#213642}
+#workTransferBody .work-person{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:10px 26px 3px;align-items:center;font-size:13px}
+#workTransferBody .work-picker{min-width:0}
+#workTransferBody .work-select{position:relative}
+#workTransferBody .work-select label{position:absolute;top:-7px;left:8px;background:#fff;padding:0 4px;color:#626a71;font-size:11px;line-height:13px;z-index:1;pointer-events:none}
+#workTransferBody .work-select input{width:100%;height:31px;padding:4px 25px 4px 9px;font-size:13px;border:1px solid #aeb4b8;border-radius:3px;background:white;color:#21282e}
+#workTransferBody .work-picker small{display:block;color:#687278;margin-top:3px}
+#workTransferBody .work-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#workTransferBody .work-note{display:grid;grid-template-columns:1fr 4fr 1fr;gap:12px;padding:18px 15px 12px;align-items:start;font-size:13px}
+#workTransferBody .work-note textarea{width:100%;min-height:42px;resize:vertical;padding:7px;border:1px solid #aeb4b8;border-radius:3px;font:inherit}
+#workTransferBody .work-note small{display:block;text-align:right;color:#6b7378}
+#workTransferBody .work-doc{padding:14px 11px 20px;overflow:auto}
+#workTransferBody .work-doc table{margin:0;min-width:650px;box-shadow:0 2px 4px #0003}
+#workTransferBody .work-doc th{text-align:left;background:#0079b9;color:white}
+#workTransferBody .work-doc th,#workTransferBody .work-doc td{padding:9px 12px;font-size:12px}
+#workTransferBody .work-doc th:nth-child(1){width:22%}
+#workTransferBody .work-doc th:nth-child(2){width:30%}
+#workTransferBody .work-doc button.scan-transfer{background:#a4eafa;color:#153344;min-width:65px;padding:4px 10px}
+#workTransferBody input[hidden]{display:none}
+#workTransferBody .work-required{color:#a22922}
+#workTransferBody .work-actions{display:flex;justify-content:flex-end;padding:6px 0 14px}
+#workTransferMessage{padding:14px;margin-top:12px;background:white;color:#555}
+@media(max-width:950px){#workTransferBody .work-facts,#workTransferBody .work-person{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){#workTransferBody .work-facts,#workTransferBody .work-person,#workTransferBody .work-note{grid-template-columns:1fr}}
 </style>
 <aside id="nav"></aside><div id="shade" onclick="toggleNav()"></div>
 <main><header><button aria-label="เมนู" onclick="toggleNav()"></button><div id="heading"></div><div class="aux" id="tools"></div></header><footer id="crumb"></footer><div id="view"></div></main>
 <dialog id="popup"></dialog>
+<noscript><p style="padding:16px;background:#fff3cd;color:#31220a">หน้านี้ต้องใช้ JavaScript กรุณาดาวน์โหลดไฟล์ .html แล้วเปิดใน Chrome หรือ Edge แทนหน้าพรีวิวในแชท</p></noscript>
 <script>
 const $=id=>document.getElementById(id)
 const paths=["M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z", "M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5M12,4.15L10.11,5.22L16,8.61L17.96,7.5L12,4.15M6.04,7.5L12,10.85L13.96,9.75L8.08,6.35L6.04,7.5M5,15.91L11,19.29V12.58L5,9.21V15.91M19,15.91V9.21L13,12.58V19.29L19,15.91Z", "M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z", "M21,16H3V4H21M21,2H3C1.89,2 1,2.89 1,4V16A2,2 0 0,0 3,18H10V20H8V22H16V20H14V18H21A2,2 0 0,0 23,16V4C23,2.89 22.1,2 21,2Z", "M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,22 2,17.53 2,12C2,6.47 6.47,2 12,2M15.59,7L12,10.59L8.41,7L7,8.41L10.59,12L7,15.59L8.41,17L12,13.41L15.59,17L17,15.59L13.41,12L17,8.41L15.59,7Z", "M12.3 8.93L9.88 6.5H15.5V10H17V5H9.88L12.3 2.57L11.24 1.5L7 5.75L11.24 10L12.3 8.93M12 14A3 3 0 1 0 15 17A3 3 0 0 0 12 14M3 11V23H21V11M19 19A2 2 0 0 0 17 21H7A2 2 0 0 0 5 19V15A2 2 0 0 0 7 13H17A2 2 0 0 0 19 15Z", "M13,9V3.5L18.5,9M6,2C4.89,2 4,2.89 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2H6Z", "M11 20H6.5Q4.22 20 2.61 18.43 1 16.85 1 14.58 1 12.63 2.17 11.1 3.35 9.57 5.25 9.15 5.88 6.85 7.75 5.43 9.63 4 12 4 14.93 4 16.96 6.04 19 8.07 19 11 20.73 11.2 21.86 12.5 23 13.78 23 15.5 23 17.38 21.69 18.69 20.38 20 18.5 20H13V12.85L14.6 14.4L16 13L12 9L8 13L9.4 14.4L11 12.85Z", "M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z", "M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z", "M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29C10,4.19 10,4.1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4C14,4.1 14,4.19 14,4.29C16.97,5.17 19,7.9 19,11V17L21,19M14,21A2,2 0 0,1 12,23A2,2 0 0,1 10,21", "M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z", "M16,20H20V16H16M16,14H20V10H16M10,8H14V4H10M16,8H20V4H16M10,14H14V10H10M4,14H8V10H4M4,20H8V16H4M10,20H14V16H10M4,8H8V4H4V8Z", "M17,9H7V7H17M17,13H7V11H17M14,17H7V15H14M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3M19,3H14.82C14.4,1.84 13.3,1 12,1C10.7,1 9.6,1.84 9.18,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3Z", "M12,19.2C9.5,19.2 7.29,17.92 6,16C6.03,14 10,12.9 12,12.9C14,12.9 17.97,14 18,16C16.71,17.92 14.5,19.2 12,19.2M12,5A3,3 0 0,1 15,8A3,3 0 0,1 12,11A3,3 0 0,1 9,8A3,3 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z"]
@@ -416,7 +433,7 @@ function render(){
  if(location.hash.startsWith('#transfer/'))return renderWorkTransfer()
  if(location.hash.startsWith('#edit/'))return editor()
  if(location.hash.startsWith('#detail/'))return detail()
- current=location.hash?Number(location.hash.slice(1)):0
+ current=location.hash?Number(location.hash.slice(1)):(location.protocol==='file:'?2:0)
  if(!Number.isInteger(current)||current<0||current>16)current=-1
  if(innerWidth<=1000)document.body.classList.remove('fold')
  document.querySelectorAll('aside a:not(.brand)').forEach(a=>{a.classList.toggle('active',a.hash==='#'+current);if(a.matches('.active'))a.closest('details')?.setAttribute('open','')})
@@ -425,6 +442,7 @@ function render(){
  document.title=title+' | SmilePolicy'
  $('view').innerHTML=''
  if(current===-1)return
+ if(current===2){renderWorkSearch();return}
  if(current===14){dashboard();return}
  const upload=[6,13].includes(current),cols=s.fields.filter(f=>f[0]==='TH').map(f=>f[1])
  let first=current===1?191:current===7?225:Math.min(...s.fields.filter(f=>f[1]||f[2]).map(f=>f[4]))
@@ -457,7 +475,6 @@ function render(){
  $('filters').onsubmit=e=>{e.preventDefault();lookup(e.submitter)}
 
  if(current===0&&restore){$('filters').querySelectorAll('select').forEach((e,i)=>e.selectedIndex=savedSelect[i]||0);$('filters').querySelector('input').value=lastQuery;restore=false;lookup()}
- if(current===2&&transferQuery){$('filters').querySelector('input').value=transferQuery;lookup()}
  if(upload)upload5()
 }
 function pick(btn){
@@ -567,24 +584,48 @@ function lookup(submitter){
  if(current===3)f.querySelector('.item:last-of-type button').disabled=!rows.length
 }
 const workEmployees=Object.freeze([
- {code:'DEMO-01',name:'ผู้แทนตัวอย่าง 1',branch:'สำนักงานใหญ่',car:'000'},
- {code:'DEMO-02',name:'ผู้แทนตัวอย่าง 2',branch:'สาขาขอนแก่น',car:'101'},
- {code:'DEMO-03',name:'ผู้แทนตัวอย่าง 3',branch:'สาขานครปฐม',car:'102'}
+ {code:'04728',name:'ณัฐกานต์ พิทักษ์วารี',branch:'สำนักงานใหญ่',car:'000'},
+ {code:'08263',name:'ธนกฤต วัฒนกุลไพศาล',branch:'สาขาขอนแก่น',car:'101'},
+ {code:'13509',name:'ปภาวดี ศรีรัตนเมธี',branch:'สาขานครปฐม',car:'102'}
 ])
 let transferQuery=''
 const workEmployee=code=>workEmployees.find(e=>e.code===code)
-const workName=code=>{const e=workEmployee(code);return e?e.code+' - '+e.name:'-'}
+const workName=code=>{const e=workEmployee(code);return e?e.code+' '+e.name:'-'}
 function workPicker(id,label,selected,field,required){
- const options=workEmployees.map(e=>'<option value="'+e.code+'"'+(e.code===selected?' selected':'')+'>'+esc(workName(e.code))+'</option>').join('')
- return '<div class="work-person"><label for="'+id+'">'+label+(required?' <b class="work-required">*</b>':'')+'<select id="'+id+'"'+(required?' required':'')+'><option value="">กรุณาเลือก</option>'+options+'</select><small>คำค้นหา : รหัสพนักงาน / ชื่อ-นามสกุล</small><input id="'+id+'Filter" type="search" aria-label="ค้นหา'+label+'" placeholder="ค้นหารหัสหรือชื่อ"></label><div class="work-readout"><span class="work-mute">'+field+'</span><span id="'+id+'Read"></span></div></div>'
+ const current=selected?workName(selected):''
+ const list=workEmployees.map(e=>'<option value="'+esc(workName(e.code))+'"></option>').join('')
+ return '<div class="work-person"><div class="work-picker"><div class="work-select"><label for="'+id+'">'+label+(required?' <b class="work-required">*</b>':'')+'</label><input autocomplete="off" id="'+id+'" list="'+id+'List" value="'+esc(current)+'" placeholder="กรุณาเลือก"'+(required?' required':'')+'><datalist id="'+id+'List">'+list+'</datalist></div><small>คำค้นหา : รหัสพนักงาน / ชื่อ-นามสกุล</small></div><div class="work-readout"><span class="work-mute">'+field+'</span><span id="'+id+'Read"></span></div></div>'
 }
-function renderWorkTransfer(){
- const idxText=location.hash.slice('#transfer/'.length),idx=Number(idxText),r=/^\d+$/.test(idxText)?records[idx]:null
+function renderWorkSearch(){
+ $('view').innerHTML='<section class="work-search"><form id="workSearchForm">'+
+ '<label for="workApplication">ค้นหาจาก เลข Application</label>'+
+ '<input type="text" id="workApplication" name="application" maxlength="70" autocomplete="off" spellcheck="false" placeholder="ระบุเลขที่ Application" value="'+esc(transferQuery)+'">'+
+ '<button type="submit" class="primary">ค้นหา</button></form>'+
+ '<p id="workSearchStatus" role="status" aria-live="polite"></p></section>'
+ $('workSearchForm').onsubmit=e=>{e.preventDefault();lookupWorkTransfer()}
+}
+function lookupWorkTransfer(){
+ const field=$('workApplication')
+ if(!field)return
+ const status=$('workSearchStatus')
+ transferQuery=field.value.trim()
+ const key=transferQuery.normalize('NFKC').toUpperCase().replace(/[\s\u200B-\u200D\uFEFF-]/g,'').replace(/[๐-๙]/g,d=>String('๐๑๒๓๔๕๖๗๘๙'.indexOf(d)))
+ const index=key?records.findIndex(r=>r.id.toUpperCase()===key):-1
+ $('workTransferBody')?.remove()
+ if(index<0){status.textContent=key?'ไม่พบข้อมูลตามเลขที่ Application ที่ระบุ':'กรุณาระบุเลขที่ Application';field.focus();return}
+ status.textContent=''
+ renderWorkTransfer(index)
+}
+function renderWorkTransfer(index){
+ const bySearch=Number.isInteger(index)
+ const idxText=location.hash.slice('#transfer/'.length)
+ const r=bySearch?records[index]:/^\d+$/.test(idxText)?records[Number(idxText)]:null
  if(!r){location.hash='2';return}
  current=2;const view=$('view'),title=pages[2]
- view.dataset.page='transfer';$('heading').textContent=$('crumb').textContent=title;document.title=title+' | SmilePolicy'
+ if(!bySearch)view.dataset.page='transfer'
+ $('heading').textContent=$('crumb').textContent=title;document.title=title+' | SmilePolicy'
  document.querySelectorAll('aside a:not(.brand)').forEach(a=>a.classList.toggle('active',a.hash==='#2'))
- const owner=r.workOwner||'DEMO-01',car=r.workCar||'',ref=r.workReferral||''
+ const owner=r.workOwner||'04728',car=r.workCar||'',ref=r.workReferral||''
  const facts=[
  ['เลขที่ Application',r.id],['สถานะ',r.status],['วันที่ยกเลิก',r.cancel],
  ['บริษัทประกัน',company],['ผลการคัดกรองสาขา','-'],['จังหวัดผู้ชำระเบี้ย',r.province],
@@ -596,17 +637,17 @@ function renderWorkTransfer(){
  ['เจ้าของรถม้าลาย',workName(car)],['เบอร์รถ',workEmployee(car)?.car||'000']]
  const factsHtml=facts.map(([k,v])=>'<div class="work-fact"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')
  const files=[...(r.workFiles||[])]
- view.innerHTML='<section class="work-card"><div class="work-summary"><h3>ข้อมูลกรมธรรม์</h3><div class="work-facts">'+factsHtml+'</div></div></section>'+
+ const formHtml='<div id="workTransferBody"><section class="work-card"><div class="work-summary"><h3>ข้อมูลกรมธรรม์</h3><div class="work-facts">'+factsHtml+'</div></div></section>'+
  '<form id="workForm"><section class="work-card"><h3 class="work-band">ข้อมูลเจ้าของผลงานใหม่</h3>'+workPicker('workOwner','ผู้แทน',owner,'สาขา',true)+
- '<h3 class="work-band">รถม้าลาย (ใหม่)</h3>'+workPicker('workCar','ผู้แทนรถม้าลาย',car,'เบอร์รถ',false)+
+ '<h3 class="work-band">รถม้าลาย (ใหม่)</h3>'+workPicker('workCar','ผู้แทน',car,'เบอร์รถ',false)+
  '<h3 class="work-band">ผู้ชี้เป้า</h3>'+workPicker('workRef','ผู้ชี้เป้า',ref,'สาขา',false)+'</section>'+
  '<section class="work-card"><h3 class="work-band">หมายเหตุ</h3><div class="work-note"><label class="work-mute" for="workNote">ระบุหมายเหตุ <b class="work-required">*</b></label><div><textarea id="workNote" required maxlength="1000">'+esc(r.workNote||'')+'</textarea><small id="workCount"></small></div></div></section>'+
  '<section class="work-card"><h3 class="work-band">สแกนเอกสาร</h3><div class="work-doc"><table><thead><tr><th>รหัสเอกสาร</th><th>ประเภท</th><th>สแกนเอกสาร</th><th>จำนวนเอกสาร</th><th>รายละเอียด</th></tr></thead><tbody><tr><td>DOC-DEMO-'+r.n+'</td><td>บันทึกข้อความชี้แจงโยกย้ายผลงาน</td><td><button id="workScan" class="scan-transfer" type="button">SCAN</button><input id="workFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" multiple hidden></td><td id="workFileCount">'+files.length+'</td><td><button id="workFiles" class="eye" type="button" aria-label="ดูรายละเอียดเอกสาร">'+icon(9)+'</button></td></tr></tbody></table></div></section>'+
- '<div class="work-actions"><button type="button" onclick="location.hash=\'2\'">ย้อนกลับ</button><button class="primary" type="submit">บันทึก</button></div></form>'
+ '<div class="work-actions"><button class="primary" type="submit">บันทึก</button></div></form></div>'
+ if(bySearch)view.insertAdjacentHTML('beforeend',formHtml);else view.innerHTML=formHtml
  for(const [id,key] of [['workOwner','branch'],['workCar','car'],['workRef','branch']]){
-  const select=$(id),read=$(id+'Read'),filter=$(id+'Filter')
-  select.onchange=()=>{read.textContent=workEmployee(select.value)?.[key]||''};select.onchange()
-  filter.oninput=()=>{const q=filter.value.trim().toLowerCase();Array.from(select.options).forEach(o=>{o.hidden=!!o.value&&o.value!==select.value&&!o.textContent.toLowerCase().includes(q)})}
+  const input=$(id),read=$(id+'Read')
+  input.oninput=()=>{const match=workEmployees.find(e=>workName(e.code)===input.value);input.dataset.code=match?.code||'';read.textContent=match?.[key]||'';input.setCustomValidity(input.value.trim()&&!match?'กรุณาเลือกจากรายการ':'')};input.oninput()
  }
  const note=$('workNote')
  note.oninput=()=>{$('workCount').textContent=note.value.length+'/1000';note.setCustomValidity('')};note.oninput()
@@ -616,11 +657,11 @@ function renderWorkTransfer(){
  $('workForm').onsubmit=e=>{
   e.preventDefault()
   if(!note.value.trim()){note.setCustomValidity('กรุณาระบุหมายเหตุ');note.reportValidity();return}
-  const ownerNext=$('workOwner').value,carNext=$('workCar').value,refNext=$('workRef').value,why=note.value.trim()
+  const ownerNext=$('workOwner').dataset.code,carNext=$('workCar').dataset.code,refNext=$('workRef').dataset.code,why=note.value.trim()
   modal('ยืนยันบันทึกการโยกผลงาน','<p>เลขที่ Application: '+esc(r.id)+'</p><p>ผู้แทน: '+esc(workName(ownerNext))+'</p><p>ผู้ชี้เป้า: '+esc(workName(refNext))+'</p><div class="actions">'+closeBtn+'<button type="button" class="primary" id="workConfirm">ยืนยัน</button></div>')
   $('workConfirm').onclick=()=>{
    Object.assign(r,{workOwner:ownerNext,workCar:carNext,workReferral:refNext,workNote:why,workFiles:files,agent:workName(ownerNext)})
-   logChange('โยกผลงานคิดค่าตอบแทน · '+why,r);$('popup').close();location.hash='2'
+   logChange('โยกผลงานคิดค่าตอบแทน · '+why,r);$('popup').close();if(bySearch)lookupWorkTransfer();else renderWorkTransfer()
   }
  }
 }
