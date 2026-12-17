@@ -458,6 +458,148 @@ header{border-bottom:1px solid #e0e0e0}
 body.motor-refund-open #crumb{display:none}
 body.motor-refund-open #view{margin:0;padding:0}
 .motor-refund-frame{display:block;border:0;width:100%;height:calc(100vh - var(--motor-refund-head,64px));height:calc(100dvh - var(--motor-refund-head,64px));background:#f6f8fb}
+#view :is(.cancel-find,.cancel-results,.cancel-upload){margin:0;background:#fff;border-radius:4px;box-shadow:0 1px 3px #0003}
+#view .cancel-find{margin-top:34px;min-height:92px;padding:27px 0 25px}
+#view .cancel-controls{display:grid;grid-template-columns:1.0233% 15.7209% .7442% 48.6512% 3.0698% 10.9767%;align-items:start} #view .cancel-controls>:nth-child(1){grid-column:2} #view .cancel-controls>:nth-child(2){grid-column:4} #view .cancel-controls>:nth-child(3){grid-column:6}
+#view[data-page="5"] .cancel-controls{grid-template-columns:1.0233% 15.7209% .7442% 40.3721% 3.0698% 10.9767%}
+.cancel-field{position:relative;display:block;min-width:0;color:#212121}
+.cancel-field>span{position:absolute;left:9px;top:-9px;line-height:16px;background:white;padding:0 4px;z-index:1;font-size:12px;pointer-events:none}
+#view .cancel-field> :is(select,input){width:100%;height:40px;font-size:16px;background:white;border:1px solid #bdbdbd;border-radius:4px;box-sizing:border-box;padding:0 12px;outline:none}
+#view .cancel-field>select{padding-right:23px;text-overflow:ellipsis}
+#view .cancel-field> :is(select,input):focus{border-color:#007ac1;box-shadow:0 0 0 1px #007ac1}
+#view .cancel-field> :is(select,input)[aria-invalid=true]{border-color:#d32f2f}
+#view .cancel-field>select:disabled{color:#a6a6a6;border-color:#ddd}
+#view .cancel-field .cancel-required{color:inherit}
+#view .cancel-controls>.primary{margin:2px 0 0;width:100%;min-width:0;height:31px;min-height:31px;padding:3px 6px;background:#007ac1;font-size:13px;white-space:nowrap}
+#view .cancel-field .cancel-err{display:block;color:#d32f2f;font-size:12px;margin:3px 0 0 12px}
+#view .cancel-err:empty{display:none}
+#view .cancel-results{margin:40px 0 0;padding:20px}
+.cancel-grid{border:1px solid #e0e0e0;border-radius:4px;background:#fff;overflow:hidden}
+.cancel-scroll{overflow:auto}
+#view .cancel-grid table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;min-width:730px}
+#view .cancel-grid th{height:69px;color:#fff;background:#007ac1;padding:8px;text-transform:none;font-weight:500;font-size:14px;text-align:left}
+#view .cancel-grid th button{padding:4px 0;line-height:18px;font-weight:500;display:flex;align-items:center;gap:5px;text-align:left;background:transparent;color:#fff;min-height:24px}
+#view .cancel-grid th button:hover{color:#e0f7ff}
+.cancel-col-arrow{min-width:12px;opacity:.62}
+#view .cancel-grid td{font-size:15px;background:#fff;border-bottom:1px solid #ebebeb;color:#212121;padding:9px 8px;vertical-align:middle;overflow-wrap:anywhere;height:58px}
+#view .cancel-grid td.cancel-empty{text-align:center}
+#view .cancel-grid td:last-child:has(.cancel-icon){padding:0}
+#view .cancel-icon{width:38px;height:38px;padding:5px;color:#007ac1;background:transparent}
+.cancel-icon svg{width:23px;height:23px}
+.cancel-pager{height:50px;padding:5px 25px;display:flex;align-items:center;justify-content:flex-end;gap:8px;color:#212121;font-size:14px}
+#view .cancel-pager select{width:48px;height:33px;font-size:14px;padding:2px 3px;border:1px solid #bdbdbd;background:white}
+.cancel-pager select:first-of-type{margin-right:30px}.cancel-pager span:last-of-type{padding:0 12px 0 20px}
+#view .cancel-pager button{padding:2px 10px;font-size:23px;width:40px;height:40px;min-width:0;color:#212121;border-radius:50%;background:transparent}
+#view .cancel-pager button:disabled{color:#aaa;background:transparent}
+#view .cancel-upload{margin-top:23px;margin-right:24px;padding:40px 24px 24px;position:relative}
+#view .cancel-upload .cancel-template{position:absolute;right:15px;top:5px;color:#0288d1;font-size:16px;background:transparent;padding:4px 0}
+#view .cancel-upload .cancel-top-fields{width:25%;min-width:215px;display:grid;gap:20px}
+#view .cancel-upload .cancel-upload-row{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+#view .cancel-upload .cancel-drop{display:flex;justify-content:center;align-items:center;flex-direction:column;border-radius:12px;border:2px solid #e0e0e0;color:#757575;min-height:261px;width:100%;background:#fff;font-size:16px;box-shadow:none}
+#view .cancel-upload .cancel-drop:hover,#view .cancel-upload .cancel-drop.dragging{border-color:#007ac1;background:#edf7fe}
+.cancel-drop svg{width:35px;height:35px;margin-bottom:5px;fill:#007ac1}
+.cancel-upload-stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);width:100%;min-height:256px;border-radius:4px;box-shadow:0 1px 4px #0003;padding:24px 16px 16px;gap:12px 0;margin:2px 0 16px;color:#212121}
+.cancel-upload-stat dt,.cancel-upload-stat dd{margin:0;line-height:24px;overflow-wrap:anywhere}
+.cancel-upload-stat dt:nth-of-type(4),.cancel-upload-stat dd:nth-of-type(4){color:#388e3c}
+.cancel-upload-stat dt:nth-of-type(5),.cancel-upload-stat dd:nth-of-type(5){color:red}
+#view .cancel-upload-tools{display:flex;justify-content:end;gap:32px}
+#view .cancel-upload-tools button{height:42px;font-size:15px;padding:8px 17px}
+#view .cancel-upload-tools button:disabled{background:#e0e0e0;color:#9e9e9e}
+#view #cancelErrorList{min-width:206px}
+#view #cancelClear{border:1px solid #bf360c80;color:#bf360c;min-width:157px}
+#view #cancelConfirmImport{min-width:142px}
+#view .cancel-check-title{font-size:16px;font-weight:400;margin:16px 0 16px;padding:12px 12px;background:#f5f5f5;border-radius:4px}
+#view .cancel-upload-footer{margin-top:16px}
+#view .cancel-file-feedback{padding:0 5px;margin:8px 0;color:#b3261e}
+#view .cancel-file-feedback:empty{display:none}
+@media(min-width:1151px){#view :is(.cancel-find,.cancel-results,.cancel-upload){margin-left:24px}#view :is(.cancel-find,.cancel-results){margin-right:24px}}
+@media(max-width:1150px){#view .cancel-controls>:nth-child(n){grid-column:auto}#view .cancel-controls,#view[data-page="5"] .cancel-controls{padding:0 13px;box-sizing:border-box;grid-template-columns:1fr 2fr 100px;gap:8px}#view .cancel-controls>.primary{margin-left:0}#view .cancel-upload{margin:13px 0 0}#view .cancel-upload-stat{grid-template-columns:1fr 1fr}}
+@media(max-width:665px){#view .cancel-controls,#view[data-page="5"] .cancel-controls,#view .cancel-upload .cancel-upload-row{grid-template-columns:1fr;gap:17px}#view .cancel-upload .cancel-top-fields{width:100%;margin-top:10px}#view .cancel-results{padding:10px}.cancel-pager{padding:5px;gap:4px}.cancel-pager select:first-of-type{margin-right:3px}.cancel-pager span:last-of-type{padding:0 3px}}
+
+
+#view .cancel-icon{display:inline-grid;place-items:center;border-radius:50%;vertical-align:middle}
+#view .cancel-icon:focus-visible{outline:2px solid #007ac1;outline-offset:-2px}
+#view a.cancel-icon:hover{background:#eaf6ff}
+#view button.cancel-icon:disabled{color:#aaa}
+#view .cancel-action-wrap{padding:20px 0 28px}
+#view a.cancel-back{color:#007ac1;display:inline-flex;align-items:center;text-decoration:none;padding:9px 12px;border-radius:4px}
+#view a.cancel-back:hover{background:#e4f3fc}
+#view .cancel-action-card{background:white;border-radius:4px;padding:18px 23px 22px;margin:14px 0 0;box-shadow:0 1px 3px #0003}
+#view .cancel-action-card h2{font-size:20px;font-weight:500;margin:0 0 20px;border-bottom:1px solid #ddd;padding-bottom:10px}
+.cancel-action-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px;margin:0}
+.cancel-action-facts dt{font-size:13px;color:#666;margin-bottom:4px}
+.cancel-action-facts dd{margin:0;overflow-wrap:anywhere}
+#view .cancel-action-note{display:block;max-width:700px}
+#view .cancel-action-note>span{display:block;margin:0 0 7px}
+#view .cancel-action-note>textarea{width:100%;min-height:92px;resize:vertical;padding:10px;border:1px solid #bdbdbd;border-radius:4px;font:inherit}
+#view .cancel-action-buttons{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}
+#view p.cancel-action-caption{padding:0;margin:8px 0 0;color:#666;font-size:13px}
+#view .cancel-action-notice{color:#2e7d32;margin:10px 24px}
+@media(min-width:1151px){#view .cancel-action-wrap{padding-inline:24px}}
+@media(max-width:840px){.cancel-action-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Motor cancellation: reference layout for ยกเลิกกรมธรรม์ MP */
+#view[data-page="4"] .cancel-find,#view[data-page="4"] .cancel-results{margin-left:12px;margin-right:6px}
+#view[data-page="4"] .cancel-find{margin-top:38px;padding-top:33px;min-height:110px}
+#view[data-page="4"] .cancel-results{margin-top:40px}
+#view[data-page="4"] .cancel-grid,.mp-cancel .mp-grid{box-shadow:0 2px 6px #0006}
+#view[data-page="4"] .cancel-grid th{background:#0378b5;text-align:center}
+#view[data-page="4"] .cancel-grid th button{margin:auto}
+#view[data-page="4"] .cancel-col-arrow{display:none}
+#view[data-page="4"] .cancel-grid td{height:74px;padding:10px 16px}
+#view[data-page="4"] .cancel-grid td:last-child{text-align:center;padding:0}
+#view[data-page="4"] .cancel-icon{width:40px;height:40px;color:#ffba29;background:#fff0cc;padding:8px}
+#view[data-page="4"] .cancel-icon:hover{background:#ffe7a9}
+#view[data-page="4"] .cancel-icon:disabled{color:#aaa;background:#f4f4f4}
+.mp-cancel-app{color:#0085c7;text-decoration:none}
+.mp-cancel-status{display:inline-block;min-width:79px;border-radius:5px;text-align:center;padding:2px 8px;background:#eee;color:#777}
+.mp-cancel-status.normal{background:#d0f1d4;color:#70be80}
+#view .mp-cancel{padding:24px 19px 24px 14px;color:#151515;font-size:16px}
+#view .mp-cancel section{background:white;border-radius:4px;box-shadow:0 1px 2px #0007;margin:0 0 20px}
+#view .mp-facts{padding:18px 16px 25px}
+#view .mp-facts h2{font-weight:500;font-size:21px;margin:0 0 25px 16px;padding:0 0 2px;border-bottom:3px solid #e5e5e5}
+.mp-facts dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}
+.mp-facts dl>div{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0;min-height:40px;padding:7px 8px 7px 0;align-items:start}
+.mp-facts dt,.mp-facts dd{margin:0;overflow-wrap:anywhere;font-size:16px}
+.mp-facts dt{color:#a1a1a1}.mp-facts dd{color:#505050}
+#view .mp-history{padding:10px 10px 27px}
+#view .mp-bar{margin:0 0 16px;padding:9px 10px;background:#d7f5fd;color:#111;font-size:16px;font-weight:500;border-radius:2px}
+#view .mp-history .mp-bar{background:#cfedfa;font-size:21px;padding:5px}
+#view .mp-history .mp-grid{margin:0 16px}
+#view .mp-grid table{min-width:700px;margin:0;width:100%;border-collapse:collapse;font-size:15px}
+#view .mp-grid th{height:56px;background:#0378b5;color:white;text-align:left;padding:12px 16px;text-transform:none;font-size:14px;font-weight:600}
+#view .mp-grid td{height:58px;padding:12px 16px;background:white;border-bottom:1px solid #ddd;color:#161616}
+#view .mp-grid .cancel-pager select,#view[data-page="4"] .cancel-pager select{border:0}
+#view .mp-form-card{padding:12px 20px 22px}
+.mp-terms{text-align:right;margin:0 0 17px}
+#view .mp-terms button{background:transparent;color:#222;padding:4px 0;font:inherit}
+.mp-fields{width:min(100%,1046px);display:grid;grid-template-columns:1fr 1fr;gap:34px 16px;margin:24px 0 32px}
+.mp-fields .mp-span{grid-column:1/-1}
+.mp-field{display:block;min-width:0;position:relative}
+.mp-field>span{position:absolute;top:-8px;left:11px;background:white;padding:0 3px;line-height:16px;font-size:12px;color:#777;z-index:1}
+.mp-field b,.mp-inset b{color:#d93a16;font-weight:500}
+#view .mp-field :is(input,select),#view .mp-inset select{width:100%;height:40px;background:white;border:1px solid #bdbdbd;border-radius:4px;padding:0 13px;font:inherit;color:#333}
+#view .mp-field select:disabled{color:#9e9e9e}
+#view .mp-inset{position:relative;display:block;min-width:0}
+.mp-inset>span{position:absolute;top:9px;left:13px;pointer-events:none;color:#777}
+.mp-inset:has(select:valid)>span{display:none}
+.mp-inset select:invalid{color:transparent!important}
+.mp-inset option{color:#333}
+.mp-date-help{font-size:12px;color:#777;margin:3px 13px -16px}
+.mp-note{display:block;position:relative}
+.mp-note>span{position:absolute;top:10px;left:13px;color:#777}
+.mp-note:focus-within>span,.mp-note:has(textarea:not(:placeholder-shown))>span{top:-9px;background:white;font-size:12px;padding:0 4px}
+#view .mp-note textarea{width:100%;height:109px;min-height:109px;border-radius:4px;border:1px solid #bdbdbd;padding:11px 13px;resize:vertical;font:inherit}
+.mp-count{text-align:right;color:#777;font-size:12px;margin:2px 0 16px}
+#view .mp-docs :is(td,th){height:70px;text-align:center}
+#view .mp-scan{background:#9fe7fa;color:#111;padding:8px 17px;border-radius:4px;box-shadow:0 2px 4px #0003}
+#view .mp-doc-eye{background:transparent;color:#0378b5;font-size:20px;padding:4px 10px}
+#view .mp-doc-eye:disabled{color:#bdbdbd}
+.mp-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:32px}
+#view .mp-bottom .primary{min-width:150px}
+@media(max-width:850px){.mp-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.mp-facts dl,.mp-fields{grid-template-columns:1fr}}
+
 </style>
 <aside id="nav"></aside><div id="shade" onclick="toggleNav()"></div>
 <main><header><button aria-label="เมนู" onclick="toggleNav()"></button><div id="heading"></div><div class="aux" id="tools"></div></header><footer id="crumb"></footer><div id="view"></div></main>
@@ -523,6 +665,7 @@ function render(){
  $('view').className=''
  if(!location.hash.startsWith('#detail/'))window.scrollTo(0,0)
  $('popup').close()
+ if(location.hash.startsWith('#cancel-action/'))return renderCancelAction()
  if(location.hash.startsWith('#transfer/'))return renderWorkTransfer()
  if(location.hash.startsWith('#edit/'))return editor()
  if(location.hash.startsWith('#detail/'))return detail()
@@ -536,6 +679,8 @@ function render(){
  $('view').innerHTML=''
  if(current===-1)return
  if(current===2){renderWorkSearch();return}
+ if([4,5].includes(current)){renderCancelFind(current);return}
+ if(current===6){renderCancelUpload();return}
  if([7,16].includes(current)){mountMotorRefund(current===16);return}
  if(current===14){dashboard();return}
  const upload=[6,13].includes(current),cols=s.fields.filter(f=>f[0]==='TH').map(f=>f[1])
@@ -1072,6 +1217,279 @@ function printPolicy(){
  const r=record
  modal('เอกสารกรมธรรม์',subhead('ตัวอย่างสำหรับทดสอบเท่านั้น')+grid(['รายการ','รายละเอียด'],[['เลขที่กรมธรรม์','DEMO-'+r.id],['ผู้เอาประกัน',esc(r.name)],['แผนประกัน',r.plan],['ทะเบียนรถ',esc(r.plate)],['ระยะเวลาคุ้มครอง',r.start+' – '+r.end]],false)+action('พิมพ์ / บันทึก PDF','window.print()'))
 }
+const cancelKeys=['เลขที่ Application','ชื่อ-สกุลผู้เอาประกัน','ชื่อ-สกุลผู้ชำระเบี้ย','ทะเบียนรถ','เลขตัวถัง']
+const cancelReasons=['ยกเลิกโดยพื้นที่','รถไม่เข้าเงื่อนไขการรับประกัน']
+const cancelCols={
+ 4:['เลข Application','ชื่อ-สกุลผู้เอาประกัน','ชื่อ-สกุลผู้ชำระเบี้ย','ประเภทการชำระ','แผนประกัน','วันที่เริ่มคุ้มครอง','สถานะ',''],
+ 5:['เลข Application','ชื่อ-สกุลผู้เอาประกัน','ชื่อ-สกุลผู้ชำระเบี้ย','ผลิตภัณฑ์','แผนประกัน','ประเภทการชำระ','เบี้ยประกัน','วันที่เริ่มคุ้มครอง','สถานะ',''],
+ 6:['เลขที่ Application','สถานะ','วันที่ยกเลิก','สาเหตุการยกเลิก','หมายเหตุ','ผลการนำเข้า','Error บรรทัดที่']
+}
+const cancelWidths={4:[180,456,196,184,185,191,103,94],5:[132,150,150,83,112,102,83,115,108,52],6:[181,104,131,171,122,146,157]}
+const mpThaiDate=v=>{const m=String(v||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?Number(m[1])+' '+['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][Number(m[2])-1]+' '+m[3]:v||'-'};
+const cancelFindState={4:{field:0,q:'',ran:false},5:{field:0,q:'',ran:false}}
+const cancelPencil='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>'
+const cancelEligible=(mode,r)=>mode===4?r.status==='ปกติ':r.status==='มีกำหนดยกเลิก'
+const cancelActionLabel=mode=>mode===4?'ยกเลิกกรมธรรม์':'ยกเลิกกำหนดยกเลิก'
+function cancelRouteLink(mode,row){
+ const name=cancelActionLabel(mode)+' '+row.act
+ return row.eligible?'<a class="cancel-icon" href="#cancel-action/'+mode+'/'+encodeURIComponent(row.act)+'" aria-label="'+esc(name)+'" title="'+esc(cancelActionLabel(mode))+'">'+cancelPencil+'</a>'
+ :'<button type="button" class="cancel-icon" aria-label="'+esc(name)+'" title="สถานะนี้ไม่สามารถทำรายการได้" disabled>'+cancelPencil+'</button>'
+}
+const cancelCloud='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.5 7.5 0 0 0 5.26 8.2 6 6 0 0 0 6 20h13a5 5 0 0 0 .35-9.96zM13 13v4h-2v-4H8l4-4 4 4h-3z"/></svg>'
+function cancelGrid(target, mode, lines){
+ const names=cancelCols[mode], widths=cancelWidths[mode],sum=widths.reduce((a,b)=>a+b,0)
+ let rows=[...lines],sort=-1,dir=1,size=10,page=1
+ target.innerHTML='<div class="cancel-grid"><div class="cancel-scroll"><table aria-label="'+esc(mode===6?'ผลการตรวจสอบ':'ผลค้นหากรมธรรม์')+'"><colgroup>'+widths.map(w=>'<col style="width:'+(w*100/sum).toFixed(3)+'%">').join('')+'</colgroup><thead><tr>'+names.map((n,i)=>'<th scope="col">'+(n?'<button type="button" data-sort="'+i+'" aria-label="จัดเรียงจาก '+esc(n)+'">'+esc(n)+' <span class="cancel-col-arrow" aria-hidden="true">↕</span></button>':'')+'</th>').join('')+'</tr></thead><tbody></tbody></table></div><div class="cancel-pager"><span>หน้า</span><select aria-label="หน้า"></select><span>ข้อมูลต่อหน้า</span><select aria-label="ข้อมูลต่อหน้า"><option>5</option><option selected>10</option><option>25</option><option>50</option></select><span role="status"></span><button type="button" aria-label="ย้อนกลับ">‹</button><button type="button" aria-label="ถัดไป">›</button></div></div>'
+ const [pageSelect,sizeSelect]=target.querySelectorAll('select'),[back,next]=target.querySelectorAll('.cancel-pager button')
+ function paint(){
+ const n=rows.length,max=Math.max(1,Math.ceil(n/size)),start=(page-1)*size,end=Math.min(n,start+size)
+ pageSelect.innerHTML=Array.from({length:max},(_,i)=>'<option>'+String(i+1)+'</option>').join('');pageSelect.value=page;sizeSelect.value=size
+ target.querySelector('tbody').innerHTML=n?rows.slice(start,end).map(row=>'<tr>'+row.data.map((v,i)=>'<td>'+(i===names.length-1&&row.act!=null?cancelRouteLink(mode,row):mode===4&&i===0?'<a class="mp-cancel-app" href="#detail/'+records.findIndex(r=>r.id===row.act)+'/0">'+esc(v)+'</a>':mode===4&&i===6?'<span class="mp-cancel-status'+(v==='ปกติ'?' normal':'')+'">'+esc(v)+'</span>':esc(v))+'</td>').join('')+'</tr>').join(''):'<tr><td class="cancel-empty" colspan="'+names.length+'">ไม่พบข้อมูล</td></tr>'
+ target.querySelector('[role=status]').textContent=(n?start+1:0)+'-'+end+' จาก '+n
+ back.disabled=page===1;next.disabled=page>=max
+ }
+ target.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
+ const idx=Number(b.dataset.sort);dir=sort===idx?-dir:1;sort=idx;page=1
+ rows.sort((x,y)=>dir*String(x.data[idx]).localeCompare(String(y.data[idx]),'th',{numeric:true}))
+ target.querySelectorAll('[data-sort]').forEach(t=>{const active=t===b;t.closest('th').setAttribute('aria-sort',active?(dir===1?'ascending':'descending'):'none');t.querySelector('span').textContent=active?(dir===1?'↑':'↓'):'↕'});paint()
+ })
+ pageSelect.onchange=()=>{page=Number(pageSelect.value);paint()}
+ sizeSelect.onchange=()=>{size=Number(sizeSelect.value);page=1;paint()}
+ back.onclick=()=>{page--;paint()};next.onclick=()=>{page++;paint()}
+ paint()
+}
+function renderCancelFind(mode){
+ const st=cancelFindState[mode], label=mode===4?'โปรดระบุ':'ค้นหาจาก'
+ if(mode===5){document.title='ยกเลิกมีสถานะกำหนดยกเลิก | SmilePolicy';$('heading').textContent=$('crumb').textContent='ยกเลิกมีสถานะกำหนดยกเลิก'}
+ $('view').innerHTML='<section class="cancel-find"><form class="cancel-controls" id="cancelSearchForm" novalidate><label class="cancel-field"><span>ค้นหาจาก</span><select aria-label="ค้นหาจาก" id="cancelKey">'+cancelKeys.map((k,i)=>'<option value="'+i+'">'+esc(k)+'</option>').join('')+'</select></label><label class="cancel-field"><span>'+label+'</span><input aria-label="'+label+'" id="cancelKeyword" autocomplete="off" type="text" aria-describedby="cancelFindError"><small class="cancel-err" id="cancelFindError" aria-live="polite"></small></label><button type="submit" class="primary">ค้นหา</button></form></section><section id="cancelOutcome" class="cancel-results" hidden></section>'
+ const input=$('cancelKeyword'),key=$('cancelKey'),result=$('cancelOutcome')
+ if(st.notice){ const n=document.createElement('p');n.className='cancel-action-notice';n.setAttribute('role','status');n.textContent=st.notice;result.insertAdjacentElement('afterend',n);delete st.notice }
+ key.value=st.field;input.value=st.q
+ function search(announce){
+ const q=input.value.trim();const valid=Array.from(q).length>=3
+ input.setAttribute('aria-invalid',String(!valid))
+ $('cancelFindError').textContent=valid?'':'กรุณากรอกข้อมูลที่ต้องการค้นหา 3 ตัวอักษรเป็นต้นไป'
+ if(!valid){if(announce)input.focus();return}
+ st.q=q;st.field=Number(key.value);st.ran=true
+ const rows=records.map((r,i)=>({r,i})).filter(({r})=>(mode===4||r.status==='มีกำหนดยกเลิก')&&policySearchText([r.id,r.name,r.payer,r.plate,r.vin][st.field]).includes(policySearchText(q))).map(({r,i})=>{
+ const base=[r.id,r.name,r.payer]
+ return {data:mode===4?[...base,r.payment,r.plan,mpThaiDate(r.start),r.status,'']:[...base,'Motor',r.plan,r.payment,r.premium,r.start,r.status,''],act:r.id,eligible:cancelEligible(mode,r)}
+ })
+ result.hidden=false;cancelGrid(result,mode,rows)
+ }
+ input.oninput=()=>{if(input.getAttribute('aria-invalid')==='true'&&input.value.trim().length>=3){input.removeAttribute('aria-invalid');$('cancelFindError').textContent=''}}
+ $('cancelSearchForm').onsubmit=e=>{e.preventDefault();search(true)}
+ if(st.ran)search(false)
+}
+function renderCancelAction(){
+ const m=location.hash.match(/^#cancel-action\/(4|5)\/([a-zA-Z0-9-]+)$/)
+ const mode=Number(m?.[1]),r=m?records.find(x=>x.id.toUpperCase()===m[2].toUpperCase()):null
+ if(!m){location.replace('#4');return}
+ current=mode
+ const title=cancelActionLabel(mode)
+ const link=document.querySelector('aside a[href="#'+mode+'"]')
+ document.querySelectorAll('aside a:not(.brand)').forEach(a=>a.classList.toggle('active',a===link))
+ link?.closest('details')?.setAttribute('open','')
+ $('view').dataset.page='cancel-action'
+ $('heading').textContent=$('crumb').textContent=title
+ document.title=title+' | SmilePolicy'
+ if(mode===4&&r)return renderMpCancel(r)
+ const back='<a class="cancel-back" href="#'+mode+'">ย้อนกลับรายการค้นหา</a>'
+ const details=r?[['เลข Application',r.id],['สถานะกรมธรรม์',r.status],['วันที่เริ่มคุ้มครอง',r.start],['วันที่ยกเลิก',r.cancel],['ชื่อ-สกุลผู้เอาประกัน',r.name],['ชื่อ-สกุลผู้ชำระเบี้ย',r.payer],['แผนประกัน',r.plan],['ประเภทการชำระ',r.payment]]:[]
+ const card=r?'<section class="cancel-action-card"><h2>ข้อมูลกรมธรรม์</h2><dl class="cancel-action-facts">'+details.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'-')+'</dd></div>').join('')+'</dl></section>':''
+ $('view').innerHTML='<div class="cancel-action-wrap">'+back+card+((r&&cancelEligible(mode,r))?'<section class="cancel-action-card"><h2>'+title+'</h2><form id="cancelDemoForm"><label class="cancel-action-note"><span>เหตุผล *</span><textarea id="cancelDemoNote" placeholder="โปรดระบุ" required maxlength="500"></textarea></label><div class="cancel-action-buttons"><a class="cancel-back" href="#'+mode+'">ยกเลิก</a><button type="submit" class="primary">ยืนยัน</button></div><p class="cancel-action-caption">แบบจำลองสำหรับทดสอบ ไม่ส่งข้อมูลเข้าระบบจริง</p></form></section>':'<section class="cancel-action-card"><p role="status">'+(r?'สถานะนี้ไม่สามารถทำรายการได้':'ไม่พบข้อมูลกรมธรรม์')+'</p></section>')+'</div>'
+ const form=$('cancelDemoForm')
+ if(form)form.onsubmit=e=>{
+ e.preventDefault()
+ const note=$('cancelDemoNote'), why=note.value.trim()
+ if(!why){note.setCustomValidity('กรุณาระบุเหตุผล');note.reportValidity();note.oninput=()=>note.setCustomValidity('');return}
+ if(!cancelEligible(mode,r))return
+ r.status=mode===4?'ยกเลิก':'ปกติ';r.cancel=mode===4?cancelDateText(new Date(),'/'):'-'
+ logChange(title+' · '+why,r)
+ cancelFindState[mode].notice='บันทึกข้อมูลจำลองแล้ว'
+ location.replace('#'+mode)
+ }
+}
+const mpStatusForEffectiveDate=(effectiveDate,coverageStart,today)=>{
+ if(!effectiveDate)return '';
+ const match=String(coverageStart||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+ const start=match?`${Number(match[3])-543}-${match[2]}-${match[1]}`:'';
+ if(effectiveDate===start)return 'ยกเลิกก่อน DCR';
+ return effectiveDate>today?'มีกำหนดยกเลิก':'ยกเลิก';
+};
+const mpTodayInBangkok=(now=new Date())=>{
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+ const d=Object.fromEntries(parts.map(({type,value})=>[type,value]));
+ return `${d.year}-${d.month}-${d.day}`;
+};
+let mpCancelFiles=new Map();
+function mpCancelTable(labels,cells,kind){
+ const isDoc=kind==='docs';
+ return '<div class="mp-grid cancel-grid '+(isDoc?'mp-docs':'')+'"><div class="cancel-scroll"><table><thead><tr>'+labels.map(label=>'<th scope="col">'+esc(label)+'</th>').join('')+'</tr></thead><tbody><tr>'+cells.map(cell=>'<td>'+cell+'</td>').join('')+'</tr></tbody></table></div><div class="cancel-pager"><span>หน้า</span><select aria-label="หน้า"><option>1</option></select><span>ข้อมูลต่อหน้า</span><select aria-label="ข้อมูลต่อหน้า"><option>'+(isDoc?'10':'15')+'</option></select><span role="status">1-1 จาก 1</span><button type="button" aria-label="ย้อนกลับ" disabled>‹</button><button type="button" aria-label="ถัดไป" disabled>›</button></div></div>';
+}
+function renderMpCancel(r){
+ const back='<a class="cancel-back" href="#4">ย้อนกลับ</a>', files=mpCancelFiles.get(r.id)||[];
+ const pairs=[
+ ['เลขที่ Application','<a class="mp-cancel-app" href="#detail/'+records.indexOf(r)+'/0">'+esc(r.id)+'</a>',true],['สถานะ',r.status],['วันที่ยกเลิก',mpThaiDate(r.cancel)],
+ ['บริษัทประกัน',company],['ผลการคัดกรองสาขา','-'],['จังหวัดผู้ชำระเบี้ย',r.province],
+ ['แผน',r.plan],['ประเภทการชำระ',r.payment],['เบี้ย',Number(r.premium).toLocaleString('th-TH')+' บาท'],
+ ['วันที่เริ่มคุ้มครอง',mpThaiDate(r.start)],['วันที่สิ้นสุดคุ้มครอง',mpThaiDate(r.end)],['อายุกรมธรรม์','0 ปี 2 เดือน 15 วัน'],
+ ['ชื่อผู้เอาประกัน',r.name],['เลขบัตรประชาชนผู้เอาประกัน','X-XXXX-XXXXX-XX-X'],['เบอร์โทรศัพท์ผู้เอาประกัน','08X-XXX-0001'],
+ ['ชื่อผู้ชำระเบี้ย',r.payer],['เลขบัตรประชาชนผู้ชำระเบี้ย','X-XXXX-XXXXX-XX-X'],['เบอร์โทรศัพท์ผู้ชำระเบี้ย','08X-XXX-0002'],
+ ['ผู้แทน','04728 ณัฐกานต์ พิทักษ์วารี - (คงอยู่)'],['สาขาผู้แทน','สำนักงานใหญ่'],['เบอร์โทรศัพท์ผู้แทน','08X-XXX-0003'],
+ ['เจ้าของรถม้าลาย','00000 สำนักงาน - - - (คงอยู่)'],['เบอร์รถ','000']
+ ];
+ const fields=pairs.map(([l,v,html])=>'<div><dt>'+esc(l)+'</dt><dd>'+(html?v:esc(v))+'</dd></div>').join('');
+ const debt=Number(r.premium)*(r.payment==='รายเดือน'?2:1);
+ const history=mpCancelTable(['งวดการตั้งหนี้','วันที่เริ่มคุ้มครอง','วันที่สิ้นสุดคุ้มครอง','ประเภทการชำระ','แผนประกัน','ตั้งหนี้','ชำระแล้ว'],['01/'+r.start.slice(3),r.start,r.end,r.payment,r.plan,String(debt),String(debt)].map(esc),'history');
+ const docs=mpCancelTable(['รหัสเอกสาร','ประเภทเอกสาร','ประเภทเอกสาร','จำนวนเอกสาร','รายละเอียด'],['PCDOC-DEMO-'+String(r.n).padStart(5,'0'),'ยกเลิกกรมธรรม์','<button id="mpScan" type="button" class="mp-scan">SCAN</button><input id="mpScanFiles" type="file" hidden multiple accept=".pdf,image/*">','<span id="mpDocCount">'+files.length+'</span>','<button id="mpDocView" type="button" class="mp-doc-eye" aria-label="ดูรายละเอียดเอกสาร"'+(files.length?'':' disabled')+'>'+icon(9)+'</button>'],'docs');
+ const picker=(id,label,opts,off=false)=>'<label class="mp-inset"><span>'+label+' <b>*</b></span><select id="'+id+'" aria-label="'+label+'" required'+(off?' disabled':'')+'><option value="" selected disabled></option>'+opts.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label>';
+ const form='<section class="mp-form-card"><div class="mp-terms"><button type="button" id="mpTerms">ⓘ เงื่อนไขการใช้งาน</button></div><form id="mpForm"><h2 class="mp-bar">รายละเอียดการยกเลิก</h2><div class="mp-fields"><div><label class="mp-field"><span>วันที่มีผลการยกเลิก <b>*</b></span><input id="mpDate" aria-label="วันที่มีผลการยกเลิก" type="date" required></label><div class="mp-date-help">โปรดระบุวันที่มีผลการยกเลิก</div></div>'+picker('mpStatus','สถานะ',['ยกเลิก','ยกเลิกก่อน DCR','มีกำหนดยกเลิก'],true)+'<label class="mp-field"><span>สาเหตุการยกเลิก <b>*</b></span><select disabled aria-label="สาเหตุการยกเลิก"><option>ยกเลิกด้วยตนเอง</option></select></label>'+picker('mpReason','เหตุผลการยกเลิก',['ลูกค้าขอยกเลิก','ขายรถ','อื่น ๆ'])+'<div class="mp-span">'+picker('mpRequestedBy','ผู้แจ้งขอยกเลิก',['ผู้เอาประกัน','ผู้ชำระเบี้ย','ผู้แทน'])+'</div></div><label class="mp-note"><span>หมายเหตุ</span><textarea maxlength="1000" rows="4" id="mpNote" aria-label="หมายเหตุ" placeholder=" "></textarea></label><div id="mpCount" class="mp-count">0/1000</div><h2 class="mp-bar">ชุดเอกสารยกเลิกกรมธรรม์</h2>'+docs+'<div class="mp-bottom">'+back+'<button type="submit" class="primary">บันทึก</button></div></form></section>';
+ $('view').innerHTML='<div class="mp-cancel"><section class="mp-facts"><h2>ข้อมูลกรมธรรม์</h2><dl>'+fields+'</dl></section><section class="mp-history"><h2 class="mp-bar">ประวัติการชำระเบี้ย</h2>'+history+'</section>'+(cancelEligible(4,r)?form:'<section class="mp-form-card"><p role="status">สถานะนี้ไม่สามารถทำรายการได้</p>'+back+'</section>')+'</div>';
+ if(!cancelEligible(4,r))return;
+ $('mpNote').oninput=()=>$('mpCount').textContent=$('mpNote').value.length+'/1000';
+ function syncMpStatus(){
+  const status=mpStatusForEffectiveDate($('mpDate').value,r.start,mpTodayInBangkok());
+  $('mpStatus').value=status;
+  return status;
+ }
+ $('mpDate').oninput=$('mpDate').onchange=syncMpStatus;
+ $('mpTerms').onclick=()=>modal('เงื่อนไขการใช้งาน','<p>หน้าจอจำลองสำหรับทดสอบ ไม่ส่งหรือบันทึกข้อมูลไปยังระบบจริง</p>'+closeBtn);
+ $('mpScan').onclick=()=>$('mpScanFiles').click();
+ $('mpScanFiles').onchange=()=>{
+  const added=[...$('mpScanFiles').files];
+  if(added.length){files.push(...added);mpCancelFiles.set(r.id,files);}
+  $('mpDocCount').textContent=files.length;$('mpDocView').disabled=!files.length;
+  $('mpScanFiles').value='';
+ };
+ $('mpDocView').onclick=()=>modal('รายละเอียดเอกสาร','<ul>'+files.map(f=>'<li>'+esc(f.name)+'</li>').join('')+'</ul>'+closeBtn);
+ $('mpForm').onsubmit=e=>{
+  e.preventDefault();
+  if(!cancelEligible(4,r))return;
+  const date=$('mpDate').value, state=syncMpStatus(), reason=$('mpReason').value, req=$('mpRequestedBy').value, note=$('mpNote').value.trim();
+  if(!date||!state||!reason||!req)return;
+  modal('ยืนยันบันทึก','<p>ยืนยันการบันทึกข้อมูลจำลองสำหรับ '+esc(r.id)+'?</p>'+closeBtn+'<button type="button" class="primary" id="mpConfirm">ยืนยัน</button>');
+  $('mpConfirm').onclick=()=>{
+   const [year,month,day]=date.split('-');
+   r.status=state;r.cancel=day+'/'+month+'/'+(Number(year)+543);
+   logChange('ยกเลิกกรมธรรม์ · '+reason+' · '+req+(note?' · '+note:''),r);
+   cancelFindState[4].notice='บันทึกข้อมูลจำลองแล้ว';
+   location.replace('#4');
+  };
+ };
+}
+
+function cancelDateText(date=new Date(),sep='-'){
+ return ['day','month','year'].map(t=>new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(date).find(p=>p.type===t).value).join(sep)
+}
+function cancelTemplate(){
+ const data=atob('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')
+ const file=new Blob([Uint8Array.from(data,x=>x.charCodeAt(0))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='Template_ยกเลิกกรมธรรม์_MP.xlsx';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+async function cancelXlsxRows(file){
+ if(!/\.xlsx$/i.test(file.name))throw new Error('กรุณาเลือกไฟล์ Excel (.xlsx)')
+ if(file.size>5*1024*1024)throw new Error('ไฟล์ตัวอย่างต้องมีขนาดไม่เกิน 5 MB')
+ const buf=await file.arrayBuffer(), d=new DataView(buf),raw=new Uint8Array(buf),decoder=new TextDecoder(), get16=i=>d.getUint16(i,true), get32=i=>d.getUint32(i,true)
+ let tail=raw.length-22
+ while(tail>=Math.max(0,raw.length-65557)&&get32(tail)!==0x06054b50)tail--
+ if(tail<Math.max(0,raw.length-65557))throw new Error('ไม่สามารถอ่านไฟล์ Excel นี้ได้')
+ const parts=new Map()
+ let pos=get32(tail+16)
+ for(let a=0;a<get16(tail+10)&&pos+46<=raw.length;a++){
+ if(get32(pos)!==0x02014b50)break
+ const len=get16(pos+28),name=decoder.decode(raw.subarray(pos+46,pos+46+len)),local=get32(pos+42)
+ parts.set(name,{size:get32(pos+20),plain:get32(pos+24),method:get16(pos+10),local})
+ pos+=46+len+get16(pos+30)+get16(pos+32)
+ }
+ async function xml(name){
+ const part=parts.get(name)
+ if(!part)return null
+ const {local,size,plain,method}=part
+ if(plain>8*1024*1024||local+30>raw.length)throw new Error('ขนาดเนื้อหาไฟล์สูงเกินกำหนด')
+ const from=local+30+get16(local+26)+get16(local+28)
+ let data=raw.subarray(from,from+size)
+ if(method===8){const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();const chunks=[];let count=0
+ while(true){const {done,value}=await reader.read();if(done)break;count+=value.byteLength;if(count>8*1024*1024){await reader.cancel();throw new Error('ขนาดเนื้อหาไฟล์สูงเกินกำหนด')}chunks.push(value)}
+ data=new Uint8Array(await new Blob(chunks).arrayBuffer())
+ }else if(method!==0)throw new Error('รูปแบบไฟล์ Excel ไม่รองรับ')
+ const doc=new DOMParser().parseFromString(decoder.decode(data),'application/xml')
+ if(doc.querySelector('parsererror'))throw new Error('ไม่สามารถอ่านข้อมูล Excel ได้')
+ return doc
+ }
+ const workbook=await xml('xl/workbook.xml'), rels=await xml('xl/_rels/workbook.xml.rels')
+ const firstSheet=workbook?.getElementsByTagName('sheet')[0]
+ const rId=firstSheet?.getAttribute('r:id')
+ const relation=[...(rels?.getElementsByTagName('Relationship')||[])].find(r=>r.getAttribute('Id')===rId)
+ const target=relation?.getAttribute('Target')
+ const first=target?(target.startsWith('/')?target.slice(1):'xl/'+target):'xl/worksheets/sheet1.xml'
+ const sheet=await xml(first),strings=await xml('xl/sharedStrings.xml')
+ if(!sheet)throw new Error('ไม่พบชีทให้ตรวจสอบ')
+ const readText=n=>[...n.getElementsByTagName('t')].map(x=>x.textContent).join('')
+ const shared=[...(strings?.getElementsByTagName('si')||[])].map(readText)
+ const rows=[...sheet.getElementsByTagName('row')].map((r,i)=>{
+ const cells={}
+ for(const c of r.getElementsByTagName('c')){
+ const col=(c.getAttribute('r')||'').match(/^[A-Z]+/)?.[0],v=c.getElementsByTagName('v')[0]?.textContent??'',t=c.getAttribute('t')
+ if(col)cells[col]=(t==='s'?shared[Number(v)]??'':t==='inlineStr'?readText(c):v).trim()
+ }
+ return {cells,line:Number(r.getAttribute('r'))||i+1}
+ })
+ if(!rows.length||['A','B','C'].map(k=>(rows[0].cells[k]||'').toLowerCase()).join('|')!=='no|policycode|remark')throw new Error('หัวคอลัมน์ไม่ตรงกับ Template: No, PolicyCode, Remark')
+ return rows.slice(1).filter(x=>Object.values(x.cells).some(Boolean)).slice(0,2000)
+}
+function renderCancelUpload(){
+ const date=cancelDateText()
+ $('view').innerHTML='<section class="cancel-upload"><button class="cancel-template" id="cancelTemplate" type="button">Template เพื่ออัปโหลดเอกสาร</button><div class="cancel-top-fields"><label class="cancel-field"><span>สถานะ *</span><select aria-label="สถานะ" disabled><option>มีกำหนดยกเลิก</option></select></label><label class="cancel-field"><span>สาเหตุยกเลิก *</span><select aria-label="สาเหตุยกเลิก" id="cancelReason" required><option value="">โปรดระบุ</option>'+cancelReasons.map(r=>'<option>'+esc(r)+'</option>').join('')+'</select></label></div><div class="cancel-upload-row"><div><button id="cancelDrop" type="button" class="cancel-drop">'+cancelCloud+'<span>ลาก/วางไฟล์ที่นี่ หรือ คลิกที่นี่เพื่อเลือก</span></button><input id="cancelFile" type="file" accept=".xlsx" hidden></div><div><dl class="cancel-upload-stat"><dt>ชื่อไฟล์/โฟลเดอร์ :</dt><dd id="cancelFileName"></dd><dt>วันที่อัปโหลดไฟล์ :</dt><dd>'+date+'</dd><dt>จำนวนรายการทั้งหมด :</dt><dd id="cancelCount">0 รายการ</dd><dt>จำนวนรายการที่ผ่าน :</dt><dd id="cancelPass">0 รายการ</dd><dt>จำนวนรายการที่ไม่ผ่าน :</dt><dd id="cancelFail">0 รายการ</dd></dl><div class="cancel-upload-tools"><button id="cancelErrorList" class="primary" type="button" disabled>ดาวน์โหลดรายการ Error</button></div></div></div><p id="cancelUploadFeedback" class="cancel-file-feedback" role="status"></p><h3 class="cancel-check-title">ผลการตรวจสอบ</h3><div id="cancelFileResults"></div><div class="cancel-upload-tools cancel-upload-footer"><button id="cancelClear" type="button">ล้างข้อมูล</button><button id="cancelConfirmImport" class="primary" type="button" disabled>ยืนยันการนำเข้า</button></div></section>'
+ let inputs=[],lines=[],generation=0
+ const reason=$('cancelReason'),file=$('cancelFile'),drop=$('cancelDrop')
+ function display(){
+ if(!$('cancelFileResults'))return
+ const seen=new Set()
+ lines=inputs.map(({cells:c,line})=>{
+ const code=(c.B||'').toUpperCase()
+ const r=records.find(r=>r.id===code)
+ const err=!code?'ไม่ระบุ PolicyCode':seen.has(code)?'เลขที่ Application ซ้ำ':!r?'ไม่พบข้อมูลกรมธรรม์':r.status!=='ปกติ'?'สถานะปัจจุบันไม่ใช่ ปกติ':''
+ seen.add(code)
+ return {data:[code,'มีกำหนดยกเลิก','-',reason.value||'-',c.C||'-',err||'ผ่าน',err?line:'-'],record:r,err}
+ })
+ const pass=lines.filter(r=>!r.err).length
+ for(const [id,n] of [['cancelCount',lines.length],['cancelPass',pass],['cancelFail',lines.length-pass]])$(id).textContent=n+' รายการ'
+ $('cancelErrorList').disabled=lines.length===pass
+ $('cancelConfirmImport').disabled=!pass||!reason.value
+ cancelGrid($('cancelFileResults'),6,lines)
+ }
+ async function choose(f){
+ if(!f)return
+ const last=++generation
+ $('cancelFileName').textContent=f.name;$('cancelUploadFeedback').textContent='กำลังตรวจสอบไฟล์…'
+ inputs=[];display()
+ try{
+ const rows=await cancelXlsxRows(f)
+ if(last!==generation||!file.isConnected)return
+ inputs=rows;display();$('cancelUploadFeedback').textContent=rows.length?'':'ไม่พบข้อมูลในไฟล์'
+ }catch(e){if(last===generation&&file.isConnected){$('cancelUploadFeedback').textContent=e.message||'ไม่สามารถอ่านไฟล์ได้';display()}}
+ }
+ drop.onclick=()=>file.click()
+ file.onchange=()=>choose(file.files[0])
+ for(const e of ['dragenter','dragover'])drop.addEventListener(e,v=>{v.preventDefault();drop.classList.add('dragging')})
+ for(const e of ['drop','dragleave'])drop.addEventListener(e,v=>{v.preventDefault();drop.classList.remove('dragging');if(e==='drop')choose(v.dataTransfer.files[0])})
+ reason.onchange=display
+ $('cancelTemplate').onclick=cancelTemplate
+ $('cancelClear').onclick=()=>{generation++;renderCancelUpload()}
+ $('cancelErrorList').onclick=()=>csv('Motor-Cancel-Errors.csv',[cancelCols[6],...lines.filter(l=>l.err).map(l=>l.data.map(v=>/^[=+@-][^$]/.test(String(v))?"'"+v:v))])
+ $('cancelConfirmImport').onclick=()=>{
+ const valid=lines.filter(l=>!l.err)
+ if(!valid.length||!reason.value)return
+ modal('ยืนยันการนำเข้า','<p>นำเข้า '+valid.length+' รายการในข้อมูลจำลองเท่านั้น</p><div class="actions"><button type="button" id="cancelCloseImport">ยกเลิก</button><button type="button" class="primary" id="cancelApplyImport">ยืนยัน</button></div>')
+ $('cancelCloseImport').onclick=()=>$('popup').close()
+ $('cancelApplyImport').onclick=()=>{const next=new Date(Date.now()+86400000);for(const x of valid){x.record.status='มีกำหนดยกเลิก';x.record.cancel=cancelDateText(next,'/');logChange('อัปโหลดกรมธรรม์ยกเลิก MP · '+reason.value,x.record)}$('popup').close();renderCancelUpload();$('cancelUploadFeedback').textContent='นำเข้าข้อมูลจำลองสำเร็จ '+valid.length+' รายการ'}
+ }
+ display()
+}
+
+if(location.protocol==='file:'&&!location.hash){history.replaceState(null,'','#4')}
 window.onhashchange=render
 render()
 </script>
