@@ -796,9 +796,9 @@ function pick(btn){
 }
 function workplace(){
  const names=['ประเภทหน่วยงาน','ประเภทย่อยหน่วยงาน','ตำบล / แขวง','อำเภอ / เขต','จังหวัด','รหัสไปรษณีย์','ชื่อหน่วยงาน','เลขประจำตัวผู้เสียภาษีอากร','เลขที่','หมู่ที่','หมู่บ้าน/อาคาร','ชั้น','ซอย','ถนน']
- modal('เพิ่มรายชื่อหน่วยงาน','<form id="orgForm"><h4>รายละเอียดหน่วยงาน</h4><div class="editGrid">'+names.map((n,i)=>formControl('org'+i,n,({2:record.sub,3:record.district,4:record.province,5:record.zip})[i]||'',i<7)+(i===6?'<button type="button" class="primary" id="checkName">ตรวจสอบรายชื่อ</button>':'')).join('')+'</div><p id="orgStatus"></p><div class="actions"><button class="primary">บันทึก</button>'+closeBtn+'</div></form>')
+ modal('เพิ่มรายชื่อหน่วยงาน','<form id="orgForm"><h4>รายละเอียดหน่วยงาน</h4><div class="editGrid">'+names.map((n,i)=>formControl('org'+i,n,({0:editing.tab===2?$('fworktype').value:'',2:record.sub,3:record.district,4:record.province,5:record.zip})[i]||'',i<7)+(i===6?'<button type="button" class="primary" id="checkName">ตรวจสอบรายชื่อ</button>':'')).join('')+'</div><p id="orgStatus"></p><div class="actions"><button class="primary">บันทึก</button>'+closeBtn+'</div></form>')
  $('checkName').onclick=()=>{$('orgStatus').textContent=$('forg6').value.trim()?records.some(r=>r.values['2-26']===$('forg6').value)?'พบชื่อหน่วยงานในข้อมูลตัวอย่าง':'ไม่พบชื่อซ้ำในข้อมูลตัวอย่าง':'กรุณาระบุชื่อหน่วยงาน'}
- $('orgForm').onsubmit=e=>{e.preventDefault();for(const [j,k] of [[26,6],[29,2],[30,3],[31,4],[32,5],[28,10]]){
+ $('orgForm').onsubmit=e=>{e.preventDefault();if(editing.tab===2)$('fworktype').value=$('forg0').value;for(const [j,k] of [[26,6],[29,2],[30,3],[31,4],[32,5],[28,10]]){
  const target=$('f'+j),v=$('forg'+k).value
  if(editing.monthly&&target.tagName==='SELECT'&&![...target.options].some(o=>o.value===v))target.add(new Option(v,v))
  target.value=v
@@ -809,6 +809,7 @@ const design={"tabs":["ข้อมูล Application","ข้อมูลผู
 const compulsory=[["ค่าเสียหายเบื้องต้น","ความเสียหายต่อร่างกาย","30,000","ต่อคน"],["ค่าเสียหายเบื้องต้น","ความเสียหายต่อร่างกาย สำหรับการสูญเสียอวัยวะ หรือทุพพลภาพอย่างถาวร","35,000","ต่อคน"],["ค่าเสียหายเบื้องต้น","ความเสียหายต่อชีวิต","35,000","ต่อคน"],["ความคุ้มครองผู้ประสบภัย","สำหรับความเสียหายต่อร่างกายหรืออนามัย","80,000","ต่อคน"],["ความคุ้มครองผู้ประสบภัย","สำหรับการเสียชีวิต หรือทุพพลภาพถาวรสิ้นเชิง","500,000","ต่อคน"],["ความคุ้มครองผู้ประสบภัย","200,000 บาท ถึง 500,000 บาท ต่อหนึ่งคน สำหรับทุพพลภาพอย่างถาวร หรือการสูญเสียอวัยวะตามเงื่อนไขกรมธรรม์ประกันภัย","200,000","ต่อคน"],["ความคุ้มครองผู้ประสบภัย","200 บาท ต่อวัน รวมกันไม่เกิน 20 วัน สำหรับการชดเชยรายวันกรณีเข้ารักษาในสถานพยาบาลในฐานะคนไข่ใน","200","ต่อวัน"]]
 const docTypes=['รายการจดทะเบียนรถ','ใบคำขอเอาประกัน','สำเนาบัตรประชาชนผู้ชำระเบี้ย','หนังสือยินยอมให้หักบัญชีเงินฝาก','หน้าบัญชีธนาคาร','เอกสาร PDPA','รูปด้านหน้ารถเต็มคัน','รูปด้านข้างซ้ายเต็มด้าน','รูปด้านข้างขวาเต็มด้าน','รูปด้านหลังรถเต็มคัน','ใบอนุญาตขับขี่']
 const company='บริษัท ชับบ์สามัคคีประกันภัย จำกัด (มหาชน)'
+const payerUnitTypes=['หน่วยงานเอกชน','หน่วยงานราชการ','ทั่วไป']
 const people=['ธนา ใจตัวอย่าง','มาลี แสงสมมติ','ปกรณ์ ทดสอบดี','ชนิดา ใจสาธิต','ภาคิน รักตัวอย่าง','อรทัย แสนสมมติ','วีระ ทดสอบสุข','นภา ใจตัวอย่าง','ศรัณย์ แสงสาธิต','จิราภา รักทดสอบ']
 const records=people.map((name,i)=>{
  const n=i+1,type=i%2?'CMI':'VMI',id=type+'69'+String(n).padStart(7,'0'),payer=i%3?people[(i+3)%10]:name
@@ -824,7 +825,11 @@ const records=people.map((name,i)=>{
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="660" height="380"><rect width="660" height="380" fill="#eef7ff"/><g font-family="Tahoma,sans-serif" fill="#005899" font-size="22"><text x="40" y="65">SmilePolicy · เอกสารสมมติ</text><text x="40" y="145">'+docTypes[j]+'</text><text x="40" y="210">'+id+' · '+brand+' '+model+'</text><text x="40" y="285">สำหรับทดสอบเท่านั้น</text></g></svg>'
  uploads[j]=[new File([svg],id+'-'+j+'.svg',{type:'image/svg+xml'})]
  }
- return {n,id,type,name,payer,province,district,sub,zip,brand,model,plan,payment,premium,start,end,status,cancel,refund,notes,uploads,driver:name,plate:'ทด '+String(n).padStart(4,'0'),vin:'DEMO'+String(n).padStart(4,'0'),log:[...(refund?['ขอคืนเงิน · '+refund]:[]),'สถานะกรมธรรม์ · '+status,'ตรวจสอบเอกสารสาขา'+province,'บันทึกข้อมูลจาก Application'],values:{}}
+ return {n,id,type,name,payer,province,district,sub,zip,brand,model,plan,payment,premium,start,end,status,cancel,refund,notes,uploads,driver:name,plate:'ทด '+String(n).padStart(4,'0'),vin:'DEMO'+String(n).padStart(4,'0'),log:[...(refund?['ขอคืนเงิน · '+refund]:[]),'สถานะกรมธรรม์ · '+status,'ตรวจสอบเอกสารสาขา'+province,'บันทึกข้อมูลจาก Application'],values:({
+  VMI690000001:{'2-worktype':'หน่วยงานเอกชน','2-26':'บริษัท ขอนแก่นตัวอย่าง จำกัด'},
+  CMI690000002:{'2-worktype':'หน่วยงานราชการ','2-26':'สำนักงานเขตสาธิต นครปฐม'},
+  VMI690000003:{'2-worktype':'ทั่วไป','2-26':'สำนักงานตัวอย่าง '+province}
+ })[id]||{'2-worktype':payerUnitTypes[i%3]}}
 })
 function payments(r){
  return (r.payment==='รายปี'?[12]:[10,11,12]).map(m=>['01/'+m+'/2569','01/'+m+'/2569',r.payment==='รายปี'?r.end:(m===11?'30':'31')+'/'+m+'/2569',r.payment,r.plan,r.premium,r.n===5&&m===12?'0.00':r.premium])
@@ -1052,6 +1057,11 @@ function panel(){
  let html='',fields=[]
  function flush(){if(fields.length)html+=pairs(fields);fields=[]}
  part.forEach(([name,tag,x],i)=>{
+ if(t===2&&tag==='P'&&name==='ชื่อหน่วยงาน'){
+  const unit=r.values['2-worktype']
+  fields.push(['ประเภทหน่วยงานผู้ชำระเบี้ย',unit,x])
+  flush()
+ }
  if(tag==='P'&&t!==10)fields.push([name,valueFor(name,i),x])
  if(t===2&&i===2)fields.push(['FCN',memberCode(r)||'-',819])
  if(t===2&&i===10){flush();html+=memberBox(r)}
@@ -1099,7 +1109,7 @@ const pickLists={
  'ประเภทบุคคล':['บุคคลธรรมดา','นิติบุคคล'],'ประเภทบัตร':['บัตรประชาชน','Passport'],'คำนำหน้า':['นาย','นาง','นางสาว'],'เพศ':['ชาย','หญิง'],'สถานภาพ':['โสด','สมรส','หย่าร้าง'],'ความสัมพันธ์กับผู้เอาประกัน':['ตนเอง','คู่สมรส','บิดา','มารดา','บุตร','อื่นๆ'],'รูปแบบการรับชำระ':['หักผ่านธนาคาร','CreditCard'],'ธนาคาร':['ธนาคารกรุงเทพ','ธนาคารกรุงไทย','ธนาคารกสิกรไทย','ธนาคารไทยพาณิชย์','ธนาคารกรุงศรีอยุธยา','ธนาคารออมสิน'],'สีรถ':['ขาว','ดำ','เทา','แดง','น้ำเงิน','เขียว','เงิน','อื่นๆ'],'ปีที่ผลิตรถยนต์':Array.from({length:40},(_,j)=>String(2026-j)),'ยี่ห้อรถยนต์':records.map(r=>r.brand),'รุ่นรถยนต์':records.map(r=>r.model),'รุ่นย่อยรถยนต์':['Standard','Sport','Premium'],'ประเภทรถยนต์':['รถยนต์นั่ง','รถกระบะ','รถตู้'],'ประเภทการใช้งาน':['ส่วนบุคคล','เชิงพาณิชย์'],'จังหวัดที่จดทะเบียนรถ':records.map(r=>r.province),'กลุ่มอาชีพ':['พนักงานบริษัท','ข้าราชการ','อาชีพอิสระ'],'อาชีพ':['เจ้าหน้าที่ธุรการ','ครู','พนักงานขาย','ค้าขาย'],'ระดับอาชีพ':['1','2','3','4'],'ประเภท':['บริษัท','โรงเรียน','หน่วยงานราชการ','อื่นๆ']
 }
 function formControl(k,label,v='',required=false,disabled=false){
- const name='f'+k,opts=pickLists[label],extra=(required?' required':'')+(disabled?' disabled':'')
+ const name='f'+k,opts=label==='ประเภทหน่วยงานผู้ชำระเบี้ย'||(k==='org0'&&editing?.tab===2)?payerUnitTypes:pickLists[label],extra=(required?' required':'')+(disabled?' disabled':'')
  const common=' name="'+name+'" id="'+name+'" '+extra
  let c=opts?'<select'+common+'>'+[...new Set([v,...opts])].map(x=>'<option value="'+esc(x)+'">'+esc(x||'กรุณาเลือก')+'</option>').join('')+'</select>':'<input'+common+' type="'+(label==='อีเมล'?'email':'text')+'" value="'+esc(v)+'">'
  return '<label>'+c+'<span>'+esc(label)+(required?' <b>*</b>':'')+'</span></label>'
@@ -1142,7 +1152,7 @@ function setupMonthly(){
  }
  }
  const org=options($('f26'),['บริษัท ตัวอย่าง จำกัด','โรงเรียนสาธิตตัวอย่าง'])
- const types=options($('fworktype'),['หน่วยงานเอกชน','หน่วยงานราชการ'])
+ const types=$('fworktype')
  const update=()=>{
  const work=$('work').checked,unit=work&&$('org').checked
  $('org').disabled=!work
@@ -1197,14 +1207,14 @@ function editor(){
  html+=h('ที่อยู่ตามบัตรประชาชนของผู้ชำระเบี้ย')+lines(12)+locationFields(12)
  html+=h('ที่อยู่ที่ติดต่อได้ของผู้ชำระเบี้ย')+'<button type="button" class="copy" onclick="copyAddress()">คัดลอกที่อยู่ตามบัตรประชาชน</button>'+lines(19)+locationFields(19)
  html+=h('สถานที่ทำงานของผู้ชำระเบี้ย')+sw('work','มีสถานที่ทำงาน')+locationFields(27)+sw('org','มีหน่วยงาน (เช่น โรงเรียน,อบต,เทศบาล,บริษัท เป็นต้น)')
- html+=wide(val('worktype','ประเภทหน่วยงานผู้ชำระเบี้ย',true,false,r.values['2-worktype']||'หน่วยงานเอกชน'))+wide(val(26,'ชื่อหน่วยงาน',true)+'<button class="workplace" type="button" onclick="workplace()">+ เพิ่มสถานที่ทำงาน</button>')+lines(27)+'<div class="full" id="identityDocs"></div>'
+ html+=wide(val('worktype','ประเภทหน่วยงานผู้ชำระเบี้ย',true,false,r.values['2-worktype']))+wide(val(26,'ชื่อหน่วยงาน',true)+'<button class="workplace" type="button" onclick="workplace()">+ เพิ่มสถานที่ทำงาน</button>')+lines(27)+'<div class="full" id="identityDocs"></div>'
  }else if(kind==='address'||change){
  for(const start of (change?[11,18,26]:[11,26,18])){
  const z=start+off
  html+=h((start===11?'ที่อยู่ตามบัตรประชาชน':start===18?'ที่อยู่ที่ติดต่อได้':change?'สถานที่ทำงาน':'ที่อยู่ที่ทำงาน')+(change?'ของ'+person:''))
  if(start===26){
  if(change)html+='<div class="full"><label><input type="checkbox" id="work" checked> มีสถานที่ทำงาน</label>　<label><input type="checkbox" id="org" checked> มีหน่วยงาน (เช่น โรงเรียน,อบต,เทศบาล,บริษัท เป็นต้น)</label></div>'
- html+=val('worktype','ประเภท')+val(z-1,'ชื่อหน่วยงาน')
+ html+=val('worktype',off?'ประเภทหน่วยงานผู้ชำระเบี้ย':'ประเภท')+val(z-1,'ชื่อหน่วยงาน')
  if(change&&off)html+='<button class="workplace" type="button" onclick="workplace()">+ เพิ่มสถานที่ทำงาน</button>'
  }
  if(change&&start===18)html+='<button type="button" class="copy" onclick="copyAddress()">คัดลอกที่อยู่ตามบัตรประชาชน</button>'
@@ -1287,7 +1297,7 @@ function reviewEdit(){
  const e=editing,changes=[],values={},r=e.r
  for(const [k,name] of Object.entries(e.bindings)){
  const el=$('f'+k)
- if(e.monthly&&el.disabled)continue
+ if(el.disabled&&(e.monthly||(e.tab===2&&k==='worktype')))continue
  const v=el.disabled?'':el.value.trim()
  if(el.disabled&&e.kind!=='replace')continue
  const old=el.tagName==='SELECT'?el.options[0].value:el.defaultValue
