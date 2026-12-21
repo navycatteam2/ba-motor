@@ -355,6 +355,12 @@ header{border-bottom:1px solid #e0e0e0}
 #workSearchForm input{width:100%;min-width:0}
 #workSearchStatus{margin:7px 0 0;font-size:13px;color:#344c5a}
 #workSearchStatus:empty{display:none}
+#workSearchStatus[role=status].missing{color:#aa341a;background:#fff4e7;padding:9px 12px;border-radius:4px}
+#workResultStart{scroll-margin-top:86px;background:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid #dbe8ef;font-size:14px}
+#workResultStart button{font-size:13px;color:#007ac1;padding:4px}
+#workResultStart:focus{outline:none}
+#workResultStart:focus-visible{outline:2px solid #007ac1}
+#workApplication{scroll-margin-top:100px}
 @media(max-width:670px){#workSearchForm{grid-template-columns:minmax(0,1fr) auto;gap:8px}#workSearchForm label{grid-column:1/-1}}
 #workTransferBody{margin-top:12px;color:#253238}
 #workTransferBody .work-card{margin:0 0 14px;padding:0;border:0;border-radius:3px;box-shadow:0 1px 2px #0004;background:#fff}
@@ -372,27 +378,38 @@ header{border-bottom:1px solid #e0e0e0}
 #workTransferBody .work-select input{width:100%;height:31px;padding:4px 25px 4px 9px;font-size:13px;border:1px solid #aeb4b8;border-radius:3px;background:white;color:#21282e}
 #workTransferBody .work-picker small{display:block;color:#687278;margin-top:3px}
 #workTransferBody .work-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#workTransferBody .work-note{display:grid;grid-template-columns:1fr 4fr 1fr;gap:12px;padding:18px 15px 12px;align-items:start;font-size:13px}
-#workTransferBody .work-note textarea{width:100%;min-height:42px;resize:vertical;padding:7px;border:1px solid #aeb4b8;border-radius:3px;font:inherit}
-#workTransferBody .work-note small{display:block;text-align:right;color:#6b7378}
-#workTransferBody .work-doc{padding:14px 11px 20px;overflow:auto}
-#workTransferBody .work-doc table{margin:0;min-width:650px;box-shadow:0 2px 4px #0003}
-#workTransferBody .work-doc th{text-align:left;background:#0079b9;color:white}
-#workTransferBody .work-doc th,#workTransferBody .work-doc td{padding:9px 12px;font-size:12px}
-#workTransferBody .work-doc th:nth-child(1){width:22%}
-#workTransferBody .work-doc th:nth-child(2){width:30%}
-#workTransferBody .work-doc button.scan-transfer{background:#a4eafa;color:#153344;min-width:65px;padding:4px 10px}
-#workTransferBody input[hidden]{display:none}
 #workTransferBody .work-required{color:#a22922}
-#workTransferBody .work-actions{display:flex;justify-content:flex-end;padding:6px 0 14px}
+#workTransferBody .work-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:19px 24px 15px;align-items:start}
+#workTransferBody .work-row .work-person{padding:0;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+#workTransferBody .work-row .work-readout{min-height:40px;align-items:center;grid-template-columns:auto 1fr;gap:12px}
+#workTransferBody .work-row .work-select{min-width:0}
+#workTransferBody .work-row .work-select :is(input,select){height:40px;border-radius:6px;font-size:14px}
+#workTransferBody .work-row .primary{height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 22px;background:#007ac1;color:white;border-radius:7px;font-size:14px;font-weight:500;box-shadow:none;transition:background .15s}
+#workTransferBody .work-row .primary:hover{background:#005e98}
+#workTransferBody .work-row .primary:focus-visible{outline:3px solid #8bd1ff;outline-offset:2px}
+#workTransferBody .work-feedback:not(:empty){font-size:13px;text-align:right;padding:0 24px 12px}
+@media(max-width:840px){#workTransferBody .work-row .work-person{grid-template-columns:minmax(0,1fr);gap:4px}
+#workTransferBody .work-row .work-readout{min-height:24px}
+#workTransferBody .work-row{padding:18px 14px 12px;gap:12px}}
+@media(max-width:570px){#workTransferBody .work-row{grid-template-columns:minmax(0,1fr);gap:8px}
+#workTransferBody .work-row .primary{justify-self:end}
+#workTransferBody .work-summary h3{display:grid;gap:5px;margin-left:0}
+#workTransferBody .work-summary{padding:16px 12px}
+#workTransferBody .work-fact{overflow-wrap:anywhere}
+#workTransferBody .car-before{padding-inline:14px}}
+#workTransferBody .car-before{display:flex;gap:24px;flex-wrap:wrap;padding:14px 26px 4px;font-size:13px}
+#workTransferBody .car-before strong{font-weight:400}
+#workTransferBody .work-select select{width:100%;height:34px;padding:4px 9px;font:inherit;border:1px solid #aeb4b8;background:white;border-radius:3px}
+#workTransferBody .work-summary h3 a{float:right;color:#007ac1;font-size:13px;font-weight:400;text-decoration:none}
+#workTransferBody .work-summary h3 a:hover{text-decoration:underline}
 #workTransferMessage{padding:14px;margin-top:12px;background:white;color:#555}
 @media(max-width:950px){#workTransferBody .work-facts,#workTransferBody .work-person{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:610px){#workTransferBody .work-facts,#workTransferBody .work-person,#workTransferBody .work-note{grid-template-columns:1fr}}
+@media(max-width:610px){#workTransferBody .work-facts,#workTransferBody .work-person{grid-template-columns:1fr}}
 
 /* Motor UAT reference bounds, measured at 1363 CSS px. */
 #view #workSearchForm .primary{background:#007ac1}
 #view #workSearchForm .primary:hover{background:#005a90}
-#view #workSearchStatus:not(:empty){color:#b3261e}
+#view #workSearchStatus.missing{color:#b3261e}
 #view .item .cal svg{width:24px;height:24px}
 #view[data-page="7"] section.refundResults{padding-top:15px}
 @media(min-width:1151px){
@@ -918,12 +935,19 @@ function workPicker(id,label,selected,field,required){
  const list=workEmployees.map(e=>'<option value="'+esc(workName(e.code))+'"></option>').join('')
  return '<div class="work-person"><div class="work-picker"><div class="work-select"><label for="'+id+'">'+label+(required?' <b class="work-required">*</b>':'')+'</label><input autocomplete="off" id="'+id+'" list="'+id+'List" value="'+esc(current)+'" placeholder="กรุณาเลือก"'+(required?' required':'')+'><datalist id="'+id+'List">'+list+'</datalist></div><small>คำค้นหา : รหัสพนักงาน / ชื่อ-นามสกุล</small></div><div class="work-readout"><span class="work-mute">'+field+'</span><span id="'+id+'Read"></span></div></div>'
 }
+$('nav').addEventListener('click',e=>{
+ if(innerWidth<=1000&&location.hash==='#2'&&e.target.closest('a[href="#2"]')){
+  document.body.classList.remove('fold')
+  $('workApplication')?.scrollIntoView({block:'start'})
+ }
+})
 function renderWorkSearch(){
  $('view').innerHTML='<section class="work-search"><form id="workSearchForm">'+
  '<label for="workApplication">ค้นหาจาก เลข Application</label>'+
- '<input type="text" id="workApplication" name="application" maxlength="70" autocomplete="off" spellcheck="false" placeholder="ระบุเลขที่ Application" value="'+esc(transferQuery)+'">'+
+ '<input type="text" id="workApplication" name="application" maxlength="70" autocomplete="off" spellcheck="false" placeholder="ระบุเลข Application" value="'+esc(transferQuery)+'">'+
  '<button type="submit" class="primary">ค้นหา</button></form>'+
- '<p id="workSearchStatus" role="status" aria-live="polite"></p></section>'
+ '<p id="workSearchStatus" role="status" aria-live="polite"></p>'+
+ '</section>'
  $('workSearchForm').onsubmit=e=>{e.preventDefault();lookupWorkTransfer()}
 }
 function lookupWorkTransfer(){
@@ -934,9 +958,23 @@ function lookupWorkTransfer(){
  const key=transferQuery.normalize('NFKC').toUpperCase().replace(/[\s\u200B-\u200D\uFEFF-]/g,'').replace(/[๐-๙]/g,d=>String('๐๑๒๓๔๕๖๗๘๙'.indexOf(d)))
  const index=key?records.findIndex(r=>r.id.toUpperCase()===key):-1
  $('workTransferBody')?.remove()
- if(index<0){status.textContent=key?'ไม่พบข้อมูลตามเลขที่ Application ที่ระบุ':'กรุณาระบุเลขที่ Application';field.focus();return}
- status.textContent=''
+ status.classList.toggle('missing',index<0)
+ if(index<0){
+  status.textContent=key?'ไม่พบข้อมูลตามเลข Application ที่ระบุ':'กรุณาระบุเลข Application'
+  field.focus();field.select()
+  status.closest('.work-search').scrollIntoView({block:'nearest'})
+  return
+ }
+ transferQuery=field.value=records[index].id
+ status.textContent='พบข้อมูล '+transferQuery
  renderWorkTransfer(index)
+ const start=$('workResultStart')
+ start.focus({preventScroll:true})
+ start.scrollIntoView({block:'start',behavior:'instant'})
+ $('workBackSearch').onclick=()=>{
+  field.focus({preventScroll:true});field.select()
+  field.scrollIntoView({block:'start',behavior:'instant'})
+ }
 }
 function renderWorkTransfer(index){
  const bySearch=Number.isInteger(index)
@@ -947,7 +985,9 @@ function renderWorkTransfer(index){
  if(!bySearch)view.dataset.page='transfer'
  $('heading').textContent=$('crumb').textContent=title;document.title=title+' | SmilePolicy'
  document.querySelectorAll('aside a:not(.brand)').forEach(a=>a.classList.toggle('active',a.hash==='#2'))
- const owner=r.workOwner||'04728',car=r.workCar||'',ref=r.workReferral||''
+ const refCode=()=>r.workReferral??workEmployees[Number(r.id.slice(-2))%workEmployees.length].code
+ function summary(){
+ const owner=r.workOwner||'04728',car=r.workCar||''
  const facts=[
  ['เลขที่ Application',r.id],['สถานะ',r.status],['วันที่ยกเลิก',r.cancel],
  ['บริษัทประกัน',company],['ผลการคัดกรองสาขา','-'],['จังหวัดผู้ชำระเบี้ย',r.province],
@@ -959,32 +999,71 @@ function renderWorkTransfer(index){
  ['เจ้าของรถม้าลาย',workName(car)],['เบอร์รถ',workEmployee(car)?.car||'000']]
  facts.push(...referralFacts(r.id))
  const factsHtml=facts.map(([k,v])=>'<div class="work-fact"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')
- const files=[...(r.workFiles||[])]
- const formHtml='<div id="workTransferBody"><section class="work-card"><div class="work-summary"><h3>ข้อมูลกรมธรรม์</h3><div class="work-facts">'+factsHtml+'</div></div></section>'+
- '<form id="workForm"><section class="work-card"><h3 class="work-band">ข้อมูลเจ้าของผลงานใหม่</h3>'+workPicker('workOwner','ผู้แทน',owner,'สาขา',true)+
- '<h3 class="work-band">รถม้าลาย (ใหม่)</h3>'+workPicker('workCar','ผู้แทน',car,'เบอร์รถ',false)+
- '<h3 class="work-band">ผู้ชี้เป้า</h3>'+workPicker('workRef','ผู้ชี้เป้า',ref,'สาขา',false)+'</section>'+
- '<section class="work-card"><h3 class="work-band">หมายเหตุ</h3><div class="work-note"><label class="work-mute" for="workNote">ระบุหมายเหตุ <b class="work-required">*</b></label><div><textarea id="workNote" required maxlength="1000">'+esc(r.workNote||'')+'</textarea><small id="workCount"></small></div></div></section>'+
- '<section class="work-card"><h3 class="work-band">สแกนเอกสาร</h3><div class="work-doc"><table><thead><tr><th>รหัสเอกสาร</th><th>ประเภท</th><th>สแกนเอกสาร</th><th>จำนวนเอกสาร</th><th>รายละเอียด</th></tr></thead><tbody><tr><td>DOC-DEMO-'+r.n+'</td><td>บันทึกข้อความชี้แจงโยกย้ายผลงาน</td><td><button id="workScan" class="scan-transfer" type="button">SCAN</button><input id="workFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" multiple hidden></td><td id="workFileCount">'+files.length+'</td><td><button id="workFiles" class="eye" type="button" aria-label="ดูรายละเอียดเอกสาร">'+icon(9)+'</button></td></tr></tbody></table></div></section>'+
- '<div class="work-actions"><button class="primary" type="submit">บันทึก</button></div></form></div>'
- if(bySearch)view.insertAdjacentHTML('beforeend',formHtml);else view.innerHTML=formHtml
- for(const [id,key] of [['workOwner','branch'],['workCar','car'],['workRef','branch']]){
-  const input=$(id),read=$(id+'Read')
-  input.oninput=()=>{const match=workEmployees.find(e=>workName(e.code)===input.value);input.dataset.code=match?.code||'';read.textContent=match?.[key]||'';input.setCustomValidity(input.value.trim()&&!match?'กรุณาเลือกจากรายการ':'')};input.oninput()
+ return factsHtml
  }
- const note=$('workNote')
- note.oninput=()=>{$('workCount').textContent=note.value.length+'/1000';note.setCustomValidity('')};note.oninput()
- $('workScan').onclick=()=>$('workFile').click()
- $('workFile').onchange=e=>{for(const f of e.target.files){if(['image/png','image/jpeg','image/webp','application/pdf'].includes(f.type))files.push(f)}$('workFileCount').textContent=String(files.length);e.target.value=''}
- $('workFiles').onclick=()=>modal('รายละเอียดเอกสาร',files.length?'<ul>'+files.map(f=>'<li>'+esc(f.name)+'</li>').join('')+'</ul>':'<p>ยังไม่มีเอกสาร</p>')
- $('workForm').onsubmit=e=>{
-  e.preventDefault()
-  if(!note.value.trim()){note.setCustomValidity('กรุณาระบุหมายเหตุ');note.reportValidity();return}
-  const ownerNext=$('workOwner').dataset.code,carNext=$('workCar').dataset.code,refNext=$('workRef').dataset.code,why=note.value.trim()
-  modal('ยืนยันบันทึกการโยกผลงาน','<p>เลขที่ Application: '+esc(r.id)+'</p><p>ผู้แทน: '+esc(workName(ownerNext))+'</p><p>ผู้ชี้เป้า: '+esc(workName(refNext))+'</p><div class="actions">'+closeBtn+'<button type="button" class="primary" id="workConfirm">ยืนยัน</button></div>')
-  $('workConfirm').onclick=()=>{
-   Object.assign(r,{workOwner:ownerNext,workCar:carNext,workReferral:refNext,workNote:why,workFiles:files,agent:workName(ownerNext)})
-   logChange('โยกผลงานคิดค่าตอบแทน · '+why,r);$('popup').close();if(bySearch)lookupWorkTransfer();else renderWorkTransfer()
+ const historyLink='#detail/'+records.indexOf(r)+'/9'
+ const boxes=[
+ ['workOwner','ข้อมูลเจ้าของผลงานใหม่','ผู้แทน',()=>r.workOwner||'04728'],
+ ['workCar','เปลี่ยนแปลงรถม้าลาย','รถม้าลาย',()=>r.workCar||''],
+ ['workReferral','ผู้ชี้เป้า','ผู้ชี้เป้า',refCode]
+ ]
+ const carLabel=code=>code?workEmployee(code).car+' ('+workName(code)+')':'000 (ไม่ระบุ)'
+ function box([key,title,label,current]){
+  const car=key==='workCar'
+  const picker=car?`<div class="work-person"><div class="work-select"><label for="workCar">รถใหม่</label><select id="workCar"><option value="">กรุณาระบุ</option>${workEmployees.map(e=>'<option value="'+esc(e.code)+'">'+esc(carLabel(e.code))+'</option>').join('')}</select></div></div>`:workPicker(key,label,current(),'สาขา',key==='workOwner')
+  return `<form class="work-card" id="${key}Form" aria-label="${title}">
+  <h3 class="work-band">${title}</h3>
+  ${car?'<div class="car-before"><span class="work-mute">รถม้าลายเดิม</span><strong id="oldCar">'+esc(carLabel(current()))+'</strong></div>':''}
+  <div class="work-row">${picker}<button type="submit" class="primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg>บันทึก</button></div>
+  <div class="work-feedback" role="status"></div></form>`
+ }
+ const formHtml=`<div id="workTransferBody"><section class="work-card"><div class="work-summary"><h3>ข้อมูลกรมธรรม์<a href="${historyLink}">ประวัติการทำรายการ</a></h3><div class="work-facts">${summary()}</div></div></section>${bySearch?'<div id="workResultStart" tabindex="-1"><b>โยกผลงานคิดค่าตอบแทน · '+esc(r.id)+'</b><button type="button" id="workBackSearch">กลับไปค้นหาและดูข้อมูลกรมธรรม์ ↑</button></div>':''}${boxes.map(box).join('')}</div>`
+ if(bySearch)view.insertAdjacentHTML('beforeend',formHtml);else view.innerHTML=formHtml
+ for(const [key,title,label,current] of boxes){
+  const form=$(key+'Form'),input=$(key),car=key==='workCar',status=form.querySelector('[role=status]')
+  const display=car?carLabel:workName
+  function message(msg,ok=false){status.textContent=msg;status.style.color=ok?'#167248':'#ae3425'}
+  const code=()=>car?input.value:workEmployees.find(e=>workName(e.code)===input.value.trim())?.code||''
+  function update(){
+   message('')
+   if(!car){
+    $(key+'Read').textContent=workEmployee(code())?.branch||''
+    input.setCustomValidity(input.value.trim()&&!code()?'กรุณาเลือกจากรายการ':'')
+   }
+  }
+  if(!car){
+   function commitPicker(){
+    const text=input.value.trim()
+    const match=workEmployees.find(e=>e.code===text||e.name===text||workName(e.code)===text)
+    if(match)input.value=workName(match.code)
+    update()
+   }
+   input.onchange=commitPicker
+   input.onblur=commitPicker
+   input.onkeydown=e=>{
+    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();commitPicker()}
+   }
+  }
+  form.oninput=update;update()
+  form.onsubmit=e=>{
+   e.preventDefault()
+   const before=current(),next=code()
+   if(car&&!next){message('กรุณาระบุรถใหม่');return}
+   if(before===next){message('ยังไม่มีการเปลี่ยนแปลงข้อมูล');return}
+   const change=label+' · '+display(before)+' → '+display(next)
+   modal('ยืนยันบันทึกการโยกผลงาน','<p>เลขที่ Application '+esc(r.id)+'</p><p>'+esc(change)+'</p><div class="actions">'+closeBtn+'<button type="button" class="primary" id="workConfirm">ยืนยัน</button></div>')
+   $('workConfirm').onclick=()=>{
+    if(current()!==before||!form.isConnected)return
+    r[key]=next
+    if(key==='workOwner')r.agent=workName(next)
+    if(car){$('oldCar').textContent=carLabel(next);input.value=''}
+    const stamp=new Date().toLocaleString('th-TH')
+    logChange('โยกผลงานคิดค่าตอบแทน · '+change,r)
+    ;(r.workTimes??={})[r.log.length]=stamp
+    $('popup').close()
+    view.querySelector('.work-facts').innerHTML=summary()
+    message('บันทึก'+label+'แล้ว',true)
+   }
   }
  }
 }
@@ -1021,7 +1100,7 @@ function referralFacts(id){
  return [['ผู้ชี้เป้า',e?e.code+' '+e.name+' - '+['กานต์','กฤต','ปภา'][workEmployees.indexOf(e)]+' (คงอยู่)':'-'],['สาขาผู้ชี้เป้า',e?e.branch.replace(/^สาขา/,''):'-']]
 }
 function policyHeader(r){
- const vals=[r.id,r.status,r.cancel,company,'ผ่าน',r.province,r.plan,r.payment,r.premium,r.start,r.end,'1 ปี',r.name,citizenDisplay(r.values['1-3']||demoCitizen(r.name)),r.values['1-5']||'08X-XXX-XXXX',r.payer,citizenDisplay(r.values['2-4']||demoCitizen(r.payer)),r.values['2-6']||'08X-XXX-XXXX',r.agent||'ผู้แทนสาธิต '+r.n,r.province,'08X-XXX-XXXX','ทีมสาธิต '+r.n,'TEST-'+r.n]
+ const vals=[r.id,r.status,r.cancel,company,'ผ่าน',r.province,r.plan,r.payment,r.premium,r.start,r.end,'1 ปี',r.name,citizenDisplay(r.values['1-3']||demoCitizen(r.name)),r.values['1-5']||'08X-XXX-XXXX',r.payer,citizenDisplay(r.values['2-4']||demoCitizen(r.payer)),r.values['2-6']||'08X-XXX-XXXX',r.agent||'ผู้แทนสาธิต '+r.n,workEmployee(r.workOwner)?.branch||r.province,'08X-XXX-XXXX',r.workCar?workName(r.workCar):'ทีมสาธิต '+r.n,workEmployee(r.workCar)?.car||'TEST-'+r.n]
  return '<section class="policy">'+subhead('ข้อมูลกรมธรรม์')+pairs([...design.summary.map((k,i)=>[k,vals[i],i%3*535+280]),...referralFacts(r.id).map(([k,v],i)=>[k,v,280+i*535])])+'</section>'
 }
 function detail(){
@@ -1074,7 +1153,7 @@ function panel(){
  if(t===6)html+=grid(columns,(r.uploads[11]?[...docTypes,'หน้าบัญชีธนาคาร(เคลม)']:docTypes).map((name,i)=>['DOC-'+String(i+1).padStart(3,'0'),name,r.uploads[i]?.length||0,action('SCAN','scan('+i+')')]),false)
  if(t===7)html+=table([[r.start,r.end,'DEMO-'+r.id,company,r.plan,r.n%3?'งานใหม่':'ต่ออายุ',r.start,action('เอกสาร','printPolicy()')]])
  if(t===8)html+=table([['Q-'+r.id,'ออกกรมธรรม์','ระบบ','ผู้ใช้ตัวอย่าง','ปิดคิวงาน',r.start,r.start]])
- if(t===9)html+='<ol class="history">'+r.log.map((v,i)=>'<li><span>'+r.start+'　ดำเนินการโดยระบบ</span><p>'+esc(v)+'</p><details><summary>รายละเอียด</summary>'+esc(r.id+' · '+v)+'</details></li>').join('')+'</ol>'
+ if(t===9)html+='<ol class="history">'+r.log.map((v,i)=>'<li><span>'+(r.workTimes?.[r.log.length-i]||r.start)+'　ดำเนินการโดยระบบ</span><p>'+esc(v)+'</p><details><summary>รายละเอียด</summary>'+esc(r.id+' · '+v)+'</details></li>').join('')+'</ol>'
  if(t===10)html+='<div style="max-width:390px;margin:20px 0">'+field('ประเภทบันทึก','memoFilter',['ทั้งหมด','Policy Memo','Claim Memo'])+'</div><div id="notes"></div><button type="button" class="primary memoTrigger" onclick="memo()">เพิ่มบันทึก</button>'
  if([0,1,2,3,7,8].includes(t))html+='<button type="button" class="detailTop" aria-label="กลับด้านบน" onclick="window.scrollTo(0,0)">↑</button>';if([1,2].includes(t))html+='<button class="primary pdpa" onclick="editInfo('+(t===1?33:34)+')">ข้อมูลPDPA</button>'
  if([0,1,2,4].includes(t))html+='<div class="dock">'+part.map(([name,tag],i)=>{
