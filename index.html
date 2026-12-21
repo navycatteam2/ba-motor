@@ -658,6 +658,7 @@ body.motor-refund-open #view{margin:0;padding:0}
 #editor.monthly #saveEdit{width:210px}
 @media(max-width:800px){#view #editor.monthly .copy,#view #editor.monthly .editGrid .mWide>:first-child{width:100%}#editor.monthly .mWide{flex-wrap:wrap}}
 
+@media(min-width:801px){#editor:not(.monthly) .editGrid:has(.fcnBox)>label:has(#f26){grid-column:2}}
 .fcnBox{grid-column:1/-1;margin:26px 0 18px;font-size:14px}
 #panel .fcnBox{margin:26px 0 20px 16px}
 #view .fcnToggle{display:flex;align-items:center;gap:32px;background:none;border:0;padding:0;color:#aaa;font:inherit;height:24px}
@@ -1158,14 +1159,9 @@ function panel(){
  let html='',fields=[]
  function flush(){if(fields.length)html+=pairs(fields);fields=[]}
  part.forEach(([name,tag,x],i)=>{
- if(t===2&&tag==='P'&&name==='ชื่อหน่วยงาน'){
-  const unit=r.values['2-worktype']
-  fields.push(['ประเภทหน่วยงานผู้ชำระเบี้ย',unit,x])
-  flush()
- }
  if(tag==='P'&&t!==10)fields.push([name,valueFor(name,i),x])
  if(t===2&&i===2)fields.push(['FCN',memberCode(r)||'-',819])
- if(t===2&&i===10){flush();html+=memberBox(r)}
+ if(t===2&&i===10){fields.push(['ประเภทหน่วยงานผู้ชำระเบี้ย',r.values['2-worktype'],part[8][2]]);flush();html+=memberBox(r)}
  if(tag==='H6'&&t!==9){flush();html+=subhead(name)}
  });flush()
  const table=rows=>grid(columns,rows)
@@ -1297,7 +1293,7 @@ function editor(){
  }
  if(kind!=='address')html+=(change?'':h('ข้อมูลการติดต่อ'))+val(5+off,change?'เบอร์โทรศัพท์มือถือ':'เบอร์ติดต่อหลัก',true)+val(6+off,'อีเมล')
  if(change)html+=val(7+off,'กลุ่มอาชีพ',true)+val(8+off,'อาชีพ',true)+val(9+off,'ลักษณะงาน',true)
- if(change&&off)html+=memberBox(r,true)
+ if(change&&off)html+=val('worktype','ประเภทหน่วยงานผู้ชำระเบี้ย',r.payment==='รายเดือน',false,r.values['2-worktype'])+memberBox(r,true)
  const monthlyReplace=change&&off&&r.payment==='รายเดือน'
  if(monthlyReplace){
  editing.monthly=true
@@ -1308,14 +1304,15 @@ function editor(){
  html+=h('ที่อยู่ตามบัตรประชาชนของผู้ชำระเบี้ย')+lines(12)+locationFields(12)
  html+=h('ที่อยู่ที่ติดต่อได้ของผู้ชำระเบี้ย')+'<button type="button" class="copy" onclick="copyAddress()">คัดลอกที่อยู่ตามบัตรประชาชน</button>'+lines(19)+locationFields(19)
  html+=h('สถานที่ทำงานของผู้ชำระเบี้ย')+sw('work','มีสถานที่ทำงาน')+locationFields(27)+sw('org','มีหน่วยงาน (เช่น โรงเรียน,อบต,เทศบาล,บริษัท เป็นต้น)')
- html+=wide(val('worktype','ประเภทหน่วยงานผู้ชำระเบี้ย',true,false,r.values['2-worktype']))+wide(val(26,'ชื่อหน่วยงาน',true)+'<button class="workplace" type="button" onclick="workplace()">+ เพิ่มสถานที่ทำงาน</button>')+lines(27)+'<div class="full" id="identityDocs"></div>'
+ html+=wide(val(26,'ชื่อหน่วยงาน',true)+'<button class="workplace" type="button" onclick="workplace()">+ เพิ่มสถานที่ทำงาน</button>')+lines(27)+'<div class="full" id="identityDocs"></div>'
  }else if(kind==='address'||change){
  for(const start of (change?[11,18,26]:[11,26,18])){
  const z=start+off
  html+=h((start===11?'ที่อยู่ตามบัตรประชาชน':start===18?'ที่อยู่ที่ติดต่อได้':change?'สถานที่ทำงาน':'ที่อยู่ที่ทำงาน')+(change?'ของ'+person:''))
  if(start===26){
  if(change)html+='<div class="full"><label><input type="checkbox" id="work" checked> มีสถานที่ทำงาน</label>　<label><input type="checkbox" id="org" checked> มีหน่วยงาน (เช่น โรงเรียน,อบต,เทศบาล,บริษัท เป็นต้น)</label></div>'
- html+=val('worktype',off?'ประเภทหน่วยงานผู้ชำระเบี้ย':'ประเภท')+val(z-1,'ชื่อหน่วยงาน')
+ if(!change||!off)html+=val('worktype',off?'ประเภทหน่วยงานผู้ชำระเบี้ย':'ประเภท')
+ html+=val(z-1,'ชื่อหน่วยงาน')
  if(change&&off)html+='<button class="workplace" type="button" onclick="workplace()">+ เพิ่มสถานที่ทำงาน</button>'
  }
  if(change&&start===18)html+='<button type="button" class="copy" onclick="copyAddress()">คัดลอกที่อยู่ตามบัตรประชาชน</button>'
