@@ -658,29 +658,18 @@ body.motor-refund-open #view{margin:0;padding:0}
 #editor.monthly #saveEdit{width:210px}
 @media(max-width:800px){#view #editor.monthly .copy,#view #editor.monthly .editGrid .mWide>:first-child{width:100%}#editor.monthly .mWide{flex-wrap:wrap}}
 
-@media(min-width:801px){#editor:not(.monthly) .editGrid:has(.fcnBox)>label:has(#f26){grid-column:2}}
-.fcnBox{grid-column:1/-1;margin:26px 0 18px;font-size:14px}
-#panel .fcnBox{margin:26px 0 20px 16px}
-#view .fcnToggle{display:flex;align-items:center;gap:32px;background:none;border:0;padding:0;color:#aaa;font:inherit;height:24px}
-.fcnToggle i{display:block;width:32px;height:12px;border-radius:9px;background:#aaa;position:relative}
-.fcnToggle i:after{content:"";position:absolute;top:-3px;left:0;width:18px;height:18px;border-radius:50%;background:#eee;box-shadow:0 1px 3px #0002}
-#view .fcnToggle[aria-checked=true] i{background:#90caf9}
-.fcnToggle[aria-checked=true] i:after{left:14px;background:#2196f3}
-.fcnToggle:disabled{cursor:default;opacity:1}
-.fcnLine:not([hidden]){display:flex;align-items:center;gap:3%;margin-top:23px}
-.fcnLine>div{position:relative;width:58%}
-.fcnLine small{position:absolute;top:-9px;left:12px;color:#999;background:white;padding:0 4px;font-size:12px}
-#view .fcnLine select{width:100%;height:40px;background:white;border:1px solid #aaa;border-radius:3px;color:#222;opacity:1;font:inherit;padding:0 10px}
+@media(min-width:801px){#editor[data-payer-replace]:not(.monthly) .editGrid>label:has(#f26){grid-column:2}}
+#panel .pair .fcnBadge{display:inline-flex;align-items:center;gap:6px;margin-inline-start:12px;padding:2px 10px;border-radius:8px;background:#e0f1df;color:#215e29;font-size:13px;font-weight:600;line-height:20px;vertical-align:middle;white-space:nowrap}
 #view .fcnNotice{grid-column:1/-1;color:#ed3900;line-height:1.8}
 #view .fcnNotice p{margin:0 0 16px}
 #view .fcnTypes{display:flex;width:calc((100% - 16px)/3)}
 #view .fcnTypes button{flex:1;border:1px solid #bbb;background:white;color:#999;height:44px;font:inherit}
 #view .fcnTypes [aria-pressed=true]{background:#d8eaf6;color:#007ac1}
-#view .editGrid:has(.fcnBox) label:has(:is(#f0,#f3,#fprefix,#f5,#f6,#f8)){grid-column:1}
-#view .editGrid:has(.fcnBox)>h4:first-child{padding:14px 4%;background:#dcf8ff;color:#111}
-@media(min-width:801px){#panel:has(.fcnBox) .pairs:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}
-#panel:has(.fcnBox) .pairs:first-child .pair{grid-column:var(--col)}}
-@media(max-width:800px){#view .fcnTypes{width:100%}#view .editGrid:has(.fcnBox) label:has(#f7){grid-column:1}}
+#view [data-payer-replace] .editGrid label:has(:is(#f0,#f3,#fprefix,#f5,#f6,#f8)){grid-column:1}
+#view [data-payer-replace] .editGrid>h4:first-child{padding:14px 4%;background:#dcf8ff;color:#111}
+@media(min-width:801px){#panel[data-tab="2"] .pairs:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+#panel[data-tab="2"] .pairs:first-child .pair{grid-column:var(--col)}}
+@media(max-width:800px){#view .fcnTypes{width:100%}#view [data-payer-replace] .editGrid label:has(#f7){grid-column:1}}
 </style>
 <aside id="nav"></aside><div id="shade" onclick="toggleNav()"></div>
 <main><header><button aria-label="เมนู" onclick="toggleNav()"></button><div id="heading"></div><div class="aux" id="tools"></div></header><footer id="crumb"></footer><div id="view"></div></main>
@@ -1114,7 +1103,7 @@ function reportFile(rs){csv(pages[current],[resultCols.slice(0,-1),...rs.filter(
 function templateFile(){csv('Template',[screens[current].fields.filter(x=>x[0]==='TH').map(x=>x[1]).slice(0,-2)])}
 function conditions(){modal('เงื่อนไขการใช้งาน','<p>ค้นหาข้อมูลตัวอย่างด้วยเลขที่ Application ทะเบียนรถ หรือเลขตัวถัง</p>')}
 function pairs(items){
- return '<div class="pairs">'+items.map(([k,v,x])=>'<div class="pair" style="--col:'+(x>1290?3:x>760?2:1)+'"><span>'+esc(k)+'</span><div>'+esc(v||'-')+'</div></div>').join('')+'</div>'
+ return '<div class="pairs">'+items.map(([k,v,x,status])=>'<div class="pair" style="--col:'+(x>1290?3:x>760?2:1)+'"><span>'+esc(k)+'</span><div>'+esc(v||'-')+(status==='fcn'?'<span class="fcnBadge"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M2.5 8.5 6 12l7.5-8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>เป็น FCN</span>':'')+'</div></div>').join('')+'</div>'
 }
 const subhead=t=>'<h4>'+esc(t)+'</h4>'
 function referralFacts(id){
@@ -1148,11 +1137,14 @@ function valueFor(name,i){
  const r=record
  if(Object.hasOwn(r.values,tabNo+'-'+i))return r.values[tabNo+'-'+i]||'-';return ({'เลขทะเบียน':r.plate,'จังหวัดที่จดทะเบียน':r.province,'ปีที่ผลิตรถยนต์':String(2019+r.n%5),'ประเภทการใช้งาน':'ส่วนบุคคล','รหัสรถยนต์':'110','ประเภทรถ':'รถยนต์นั่ง','ยี่ห้อรถยนต์':r.brand,'รุ่นรถยนต์':r.model,'หมายเลขตัวถัง':r.vin,'สีรถ':'ขาว','จังหวัดที่ใช้งาน':r.province,'ตำบลที่ใช้งาน':r.sub,'อำเภอที่ใช้งาน':r.district,'รุ่นย่อยรถยนต์':'Standard','ลักษณะการใช้งาน':'ส่วนบุคคล','ขนาดเครื่องยนต์/น้ำหนัก':'1,200 ซีซี','ราคารถยนต์ ณ วันที่ทำประกัน':'450,000 บาท','ทุนประกันตามแผน':r.type==='VMI'?'50,000 บาท':'-','ประเภทบุคคล':'บุคคลธรรมดา','ชื่อ-สกุล':tabNo===1?r.name:r.payer,'ประเภทบัตร':'บัตรประชาชน','หมายเลขบัตร':'X-XXXX-XXXXX-XX-X','โทรศัพท์มือถือ':'08X-XXX-XXXX','จังหวัด':r.province,'อำเภอ':r.district,'ตำบล':r.sub,'รหัสไปรษณีย์':r.zip,'ที่อยู่บรรทัดที่1':r.n+'/99 ถนนตัวอย่าง','ที่อยู่บรรทัดที่2':'หมู่บ้านสาธิต','ชื่อหน่วยงาน':'สำนักงานตัวอย่าง '+r.province,'ธนาคาร':['ธนาคารกรุงเทพ','ธนาคารกรุงไทย'][r.n%2],'วันเกิด':'01/04/253'+r.n%10,'อีเมล':'demo'+r.n+'@example.invalid','กลุ่มอาชีพ':'พนักงานบริษัท','อาชีพ':'เจ้าหน้าที่ธุรการ','ลักษณะงาน':'งานสำนักงาน','ความสัมพันธ์กับผู้เอาประกัน':r.name===r.payer?'ตนเอง':'คู่สมรส','รูปแบบการชำระ':r.payment,'หมายเลขบัญชีธนาคาร':'XXX-X-XXXXX-X','ชื่อบัญชี':r.payer})[name]||'-'
 }
-function memberCode(r){return r.values['2-fcn']??(r.n===1?'09001':'')}
-function memberBox(r,edit=false){
- const code=memberCode(r)||String(9000+r.n).padStart(5,'0'),on=!!memberCode(r)
- return `<div class="fcnBox"><button type="button" class="fcnToggle" role="switch" aria-checked="${on}" ${edit?'':'disabled'}><i></i>เป็น　FCN</button>
- <div class="fcnLine" ${on?'':'hidden'}><div><select aria-label="FCN" id="memberSelect" ${edit?'':'disabled'}><option value="${code}">${code} - ${esc(r.payer)}</option></select><small>FCN</small></div>สาขา　ขอนแก่น</div></div>`
+// Offline mock of the backend FCN registry. Match by payer identity, never by application or name.
+const demoFcnRegistry=new Map([[demoCitizen(people[0]),'09001']])
+const payerIdentityKey=id=>String(id??'').trim().replace(/[\s-]/g,'')
+function memberCode(r){
+ const kind=r.values['2-1']||'บุคคลธรรมดา'
+ if(kind!=='บุคคลธรรมดา')return ''
+ const key=r.payerLookupId??demoCitizen(r.payer)
+ return demoFcnRegistry.get(payerIdentityKey(key))||''
 }
 function panel(){
  const r=record,t=tabNo,part=design.parts[t],columns=part.filter(a=>a[1]==='TH').map(a=>a[0]);if(t===10)columns.push('')
@@ -1160,8 +1152,8 @@ function panel(){
  function flush(){if(fields.length)html+=pairs(fields);fields=[]}
  part.forEach(([name,tag,x],i)=>{
  if(tag==='P'&&t!==10)fields.push([name,valueFor(name,i),x])
- if(t===2&&i===2)fields.push(['FCN',memberCode(r)||'-',819])
- if(t===2&&i===10){fields.push(['ประเภทหน่วยงานผู้ชำระเบี้ย',r.values['2-worktype'],part[8][2]]);flush();html+=memberBox(r)}
+ if(t===2&&i===2){const code=memberCode(r);fields.push(['รหัส FCN',code||'-',819,code?'fcn':''])}
+ if(t===2&&i===10){fields.push(['ประเภทหน่วยงาน',r.values['2-worktype'],part[8][2]])}
  if(tag==='H6'&&t!==9){flush();html+=subhead(name)}
  });flush()
  const table=rows=>grid(columns,rows)
@@ -1293,7 +1285,7 @@ function editor(){
  }
  if(kind!=='address')html+=(change?'':h('ข้อมูลการติดต่อ'))+val(5+off,change?'เบอร์โทรศัพท์มือถือ':'เบอร์ติดต่อหลัก',true)+val(6+off,'อีเมล')
  if(change)html+=val(7+off,'กลุ่มอาชีพ',true)+val(8+off,'อาชีพ',true)+val(9+off,'ลักษณะงาน',true)
- if(change&&off)html+=val('worktype','ประเภทหน่วยงานผู้ชำระเบี้ย',r.payment==='รายเดือน',false,r.values['2-worktype'])+memberBox(r,true)
+ if(change&&off)html+=val('worktype','ประเภทหน่วยงานผู้ชำระเบี้ย',r.payment==='รายเดือน',false,r.values['2-worktype'])
  const monthlyReplace=change&&off&&r.payment==='รายเดือน'
  if(monthlyReplace){
  editing.monthly=true
@@ -1341,7 +1333,7 @@ function editor(){
  editing.docs=docs
  $('heading').textContent=title;document.title=title+' - '+(isCore?'Core Data':'SmilePolicy')
  $('crumb').innerHTML='<a href="#0">ค้นหากรมธรรม์</a>　/　<a href="#detail/'+n+'/'+t+'">รายละเอียดกรมธรรม์</a>　/　'+esc(title)
- $('view').innerHTML='<section class="pad"><h3>'+esc(isCore?'Core Data':kind==='pdpa'?'SmilePDPA':'ข้อมูลกรมธรรม์')+'</h3>'+pairs([['เลขที่ Application',r.id,280],['สถานะ',r.status,820],['แผน',r.plan,1357],['ชื่อผู้เอาประกัน',r.name,280],['ชื่อผู้ชำระเบี้ย',r.payer,820],['เบี้ย',r.premium,1357]])+'</section><section class="pad">'+(isCore?'<div class="core">'+action(kind==='person'?'ข้อมูลส่วนตัว':kind==='address'?'ข้อมูลที่อยู่':'ข้อมูลบุคคล','coreView(0)')+action('ข้อมูลที่เกี่ยวข้อง','coreView(1)')+(kind==='contact'?'':action('ประวัติการทำรายการ','coreView(2)'))+'</div><div id="related"></div>':'')+'<form id="editor"><div class="editGrid">'+html+'</div><div id="editDocs"></div><p id="feedback" role="status"></p><div class="actions"><button type="button" onclick="returnDetail()">ยกเลิก</button><button class="primary" id="saveEdit">'+(summary?'สรุป':isCore?'บันทึกข้อมูล':'บันทึก')+'</button></div></form></section>'
+ $('view').innerHTML='<section class="pad"><h3>'+esc(isCore?'Core Data':kind==='pdpa'?'SmilePDPA':'ข้อมูลกรมธรรม์')+'</h3>'+pairs([['เลขที่ Application',r.id,280],['สถานะ',r.status,820],['แผน',r.plan,1357],['ชื่อผู้เอาประกัน',r.name,280],['ชื่อผู้ชำระเบี้ย',r.payer,820],['เบี้ย',r.premium,1357]])+'</section><section class="pad">'+(isCore?'<div class="core">'+action(kind==='person'?'ข้อมูลส่วนตัว':kind==='address'?'ข้อมูลที่อยู่':'ข้อมูลบุคคล','coreView(0)')+action('ข้อมูลที่เกี่ยวข้อง','coreView(1)')+(kind==='contact'?'':action('ประวัติการทำรายการ','coreView(2)'))+'</div><div id="related"></div>':'')+'<form id="editor"'+(kind==='replace'&&off?' data-payer-replace':'')+'><div class="editGrid">'+html+'</div><div id="editDocs"></div><p id="feedback" role="status"></p><div class="actions"><button type="button" onclick="returnDetail()">ยกเลิก</button><button class="primary" id="saveEdit">'+(summary?'สรุป':isCore?'บันทึกข้อมูล':'บันทึก')+'</button></div></form></section>'
  $('view').dataset.kind=kind
  if(isCore){
  $('view').classList.add('isCore')
@@ -1350,10 +1342,6 @@ function editor(){
  if(kind!=='person')$('editor').insertAdjacentHTML('afterbegin','<div class="coreInfo"><article>'+h('ข้อมูลส่วนตัว')+grid(['ประเภทข้อมูล','รายละเอียด'],[['ประเภทบุคคล',esc(old(off))],['ชื่อ-สกุล',esc(who)],['ประเภทบัตร',esc(old(2+off))],['เลขบัตร',esc(old(3+off))]],false)+'</article><article>'+h('ข้อมูลติดต่อ')+grid(['ประเภทข้อมูล','รายละเอียด'],[['เบอร์ติดต่อหลัก',esc(old(5+off))],['อีเมล',esc(old(6+off))]],false)+'</article></div>')
  }else if(kind!=='pdpa')$('view').firstElementChild.outerHTML=policyHeader(r)
  if(kind==='replace'&&off){
- const toggle=document.querySelector('.fcnToggle'),select=$('memberSelect')
- toggle.onclick=()=>{const on=toggle.getAttribute('aria-checked')!=='true';toggle.setAttribute('aria-checked',on);select.closest('.fcnLine').hidden=!on}
- const sync=()=>select.options[0].text=select.value+' - '+[$('ffirst').value,$('flast').value].join(' ').trim()
- $('ffirst').oninput=$('flast').oninput=sync
  const types=document.querySelectorAll('.fcnTypes button')
  types.forEach(btn=>btn.onclick=()=>types.forEach(b=>b.setAttribute('aria-pressed',b===btn)))
  }
@@ -1413,8 +1401,6 @@ function reviewEdit(){
  values[key]=el.checked?'1':'0'
  if(el.checked!==el.defaultChecked)changes.push([key==='work'?'มีสถานที่ทำงาน':'มีหน่วยงาน',el.defaultChecked?'มี':'ไม่มี',el.checked?'มี':'ไม่มี'])
  }
- values.fcn=document.querySelector('.fcnToggle').getAttribute('aria-checked')==='true'?$('memberSelect').value:''
- if(values.fcn!==memberCode(r))changes.push(['FCN',memberCode(r)||'-',values.fcn||'-'])
  values[1]=document.querySelector('.fcnTypes [aria-pressed=true]').textContent
  const prev=valueFor('ประเภทบุคคล',1)
  if(prev!==values[1])changes.push(['ประเภทบุคคล',prev,values[1]])
@@ -1431,6 +1417,11 @@ function reviewEdit(){
 function applyEdit(){
  const {r,pending:v,files,title,tab:t,off,kind}=editing
  if(!v)return
+ if(t===2&&(kind==='replace'||kind==='person')){
+  const submitted=payerIdentityKey(v[4])
+  if(v[4]!==undefined&&submitted!==payerIdentityKey(valueFor('หมายเลขบัตร',4)))r.payerLookupId=submitted
+  else if(kind==='replace'&&((v[1+off]&&v[1+off]!==r.payer)||v[1]!==valueFor('ประเภทบุคคล',1))&&!/^\d{13}$/.test(submitted))r.payerLookupId=''
+ }
  for(const [k,x] of Object.entries(v)){if(k.startsWith('consent'))r[k]=x;else if(/^pay[1-4]$/.test(k))r.values['4-'+k.slice(-1)]=x;else r.values[t+'-'+k]=x}
  if(kind==='car'){r.plate=v[1];r.vin=v[10];r.brand=v[7];r.model=v[8]}
  if(t===1||t===2){const who=t===1?'name':'payer';if(v[1+off])r[who]=v[1+off];if(t===2&&v[23])r.province=v[23]}
