@@ -659,7 +659,13 @@ body.motor-refund-open #view{margin:0;padding:0}
 @media(max-width:800px){#view #editor.monthly .copy,#view #editor.monthly .editGrid .mWide>:first-child{width:100%}#editor.monthly .mWide{flex-wrap:wrap}}
 
 @media(min-width:801px){#editor[data-payer-replace]:not(.monthly) .editGrid>label:has(#f26){grid-column:2}}
-#panel .pair .fcnBadge{display:inline-flex;align-items:center;gap:6px;margin-inline-start:12px;padding:2px 10px;border-radius:8px;background:#e0f1df;color:#215e29;font-size:13px;font-weight:600;line-height:20px;vertical-align:middle;white-space:nowrap}
+#panel .pair .fcnBadge,#editor .fcnBadge{display:inline-flex;align-items:center;gap:6px;margin-inline-start:12px;padding:2px 10px;border-radius:8px;background:#e0f1df;color:#215e29;font-size:13px;font-weight:600;line-height:20px;vertical-align:middle;white-space:nowrap}
+#editor .fcnLive{grid-column:1/-1;justify-self:start;width:fit-content;max-width:100%;min-width:0;padding:8px 14px;margin:0;border:1px solid #cfe5f4;border-radius:7px;background:#f2f9ff;color:#274152}
+#editor .fcnLiveLine{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:24px}
+#editor .fcnLiveLabel{min-width:78px;color:#50697c}
+#editor .fcnLiveValue{font-weight:650}
+#editor .fcnLiveValue[data-pending]{color:#50697c;font-weight:400}
+#editor .fcnBadge{margin-inline-start:0}
 #view .fcnNotice{grid-column:1/-1;color:#ed3900;line-height:1.8}
 #view .fcnNotice p{margin:0 0 16px}
 #view .fcnTypes{display:flex;width:calc((100% - 16px)/3)}
@@ -1103,7 +1109,7 @@ function reportFile(rs){csv(pages[current],[resultCols.slice(0,-1),...rs.filter(
 function templateFile(){csv('Template',[screens[current].fields.filter(x=>x[0]==='TH').map(x=>x[1]).slice(0,-2)])}
 function conditions(){modal('เงื่อนไขการใช้งาน','<p>ค้นหาข้อมูลตัวอย่างด้วยเลขที่ Application ทะเบียนรถ หรือเลขตัวถัง</p>')}
 function pairs(items){
- return '<div class="pairs">'+items.map(([k,v,x,status])=>'<div class="pair" style="--col:'+(x>1290?3:x>760?2:1)+'"><span>'+esc(k)+'</span><div>'+esc(v||'-')+(status==='fcn'?'<span class="fcnBadge"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M2.5 8.5 6 12l7.5-8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>เป็น FCN</span>':'')+'</div></div>').join('')+'</div>'
+ return '<div class="pairs">'+items.map(([k,v,x,status])=>'<div class="pair" style="--col:'+(x>1290?3:x>760?2:1)+'"><span>'+esc(k)+'</span><div>'+esc(v||'-')+(status==='fcn'?fcnBadgeMarkup:'')+'</div></div>').join('')+'</div>'
 }
 const subhead=t=>'<h4>'+esc(t)+'</h4>'
 function referralFacts(id){
@@ -1138,11 +1144,12 @@ function valueFor(name,i){
  if(Object.hasOwn(r.values,tabNo+'-'+i))return r.values[tabNo+'-'+i]||'-';return ({'เลขทะเบียน':r.plate,'จังหวัดที่จดทะเบียน':r.province,'ปีที่ผลิตรถยนต์':String(2019+r.n%5),'ประเภทการใช้งาน':'ส่วนบุคคล','รหัสรถยนต์':'110','ประเภทรถ':'รถยนต์นั่ง','ยี่ห้อรถยนต์':r.brand,'รุ่นรถยนต์':r.model,'หมายเลขตัวถัง':r.vin,'สีรถ':'ขาว','จังหวัดที่ใช้งาน':r.province,'ตำบลที่ใช้งาน':r.sub,'อำเภอที่ใช้งาน':r.district,'รุ่นย่อยรถยนต์':'Standard','ลักษณะการใช้งาน':'ส่วนบุคคล','ขนาดเครื่องยนต์/น้ำหนัก':'1,200 ซีซี','ราคารถยนต์ ณ วันที่ทำประกัน':'450,000 บาท','ทุนประกันตามแผน':r.type==='VMI'?'50,000 บาท':'-','ประเภทบุคคล':'บุคคลธรรมดา','ชื่อ-สกุล':tabNo===1?r.name:r.payer,'ประเภทบัตร':'บัตรประชาชน','หมายเลขบัตร':'X-XXXX-XXXXX-XX-X','โทรศัพท์มือถือ':'08X-XXX-XXXX','จังหวัด':r.province,'อำเภอ':r.district,'ตำบล':r.sub,'รหัสไปรษณีย์':r.zip,'ที่อยู่บรรทัดที่1':r.n+'/99 ถนนตัวอย่าง','ที่อยู่บรรทัดที่2':'หมู่บ้านสาธิต','ชื่อหน่วยงาน':'สำนักงานตัวอย่าง '+r.province,'ธนาคาร':['ธนาคารกรุงเทพ','ธนาคารกรุงไทย'][r.n%2],'วันเกิด':'01/04/253'+r.n%10,'อีเมล':'demo'+r.n+'@example.invalid','กลุ่มอาชีพ':'พนักงานบริษัท','อาชีพ':'เจ้าหน้าที่ธุรการ','ลักษณะงาน':'งานสำนักงาน','ความสัมพันธ์กับผู้เอาประกัน':r.name===r.payer?'ตนเอง':'คู่สมรส','รูปแบบการชำระ':r.payment,'หมายเลขบัญชีธนาคาร':'XXX-X-XXXXX-X','ชื่อบัญชี':r.payer})[name]||'-'
 }
 // Offline mock of the backend FCN registry. Match by payer identity, never by application or name.
+const fcnBadgeMarkup='<span class="fcnBadge"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M2.5 8.5 6 12l7.5-8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>เป็น FCN</span>'
 const demoFcnRegistry=new Map([[demoCitizen(people[0]),'09001']])
 const payerIdentityKey=id=>String(id??'').trim().replace(/[\s-]/g,'')
 function memberCode(r){
  const kind=r.values['2-1']||'บุคคลธรรมดา'
- if(kind!=='บุคคลธรรมดา')return ''
+ if(kind!=='บุคคลธรรมดา'||(r.values['2-3']||'บัตรประชาชน')!=='บัตรประชาชน')return ''
  const key=r.payerLookupId??demoCitizen(r.payer)
  return demoFcnRegistry.get(payerIdentityKey(key))||''
 }
@@ -1280,7 +1287,9 @@ function editor(){
  if(kind==='person'||change){
  if(change){summary=true;docs=[off?2:0];html+=h('ข้อมูล'+person)+(off?`<div class="fcnNotice"><p>กรณีเปลี่ยนแปลงผู้ชำระเบี้ยให้ดำเนินการเปลี่ยนแปลงข้อมูลบัญชีด้วย</p><p>กรุณาเปลี่ยนแปลงบัญชีก่อนตั้งหนี้ หากแก้ไขข้อมูลหลังตั้งหนี้บัญชีจะถูกใช้หักเบี้ยในงวดถัดไป</p><div class="fcnTypes">${['บุคคลธรรมดา','นิติบุคคล'].map(x=>'<button type="button" aria-pressed="'+(x===old(1))+'">'+x+'</button>').join('')}</div></div>`+val(0,'ความสัมพันธ์กับผู้เอาประกัน',true):'')}
  else html+=val(off,'ประเภทบุคคล')
- html+=val(2+off,'ประเภทบัตร',change&&!off)+val(3+off,change?'หมายเลขบัตร':'เลขบัตร')+val('prefix','คำนำหน้า',change,false,r.values[tabNo+'-prefix']||'นาย')+val('first','ชื่อ',change,false,split[0])+val('last',change?'สกุล':'นามสกุล',change,false,split.slice(1).join(' '))+val(4+off,'วันเกิด',change)
+ html+=val(2+off,'ประเภทบัตร',change&&!off)+val(3+off,change?'หมายเลขบัตร':'เลขบัตร')+val('prefix','คำนำหน้า',change,false,r.values[tabNo+'-prefix']||'นาย')+val('first','ชื่อ',change,false,split[0])+val('last',change?'สกุล':'นามสกุล',change,false,split.slice(1).join(' '));
+ if(change&&off)html+='<div class="fcnLive"><div class="fcnLiveLine" role="status" aria-live="polite"><span class="fcnLiveLabel">รหัส FCN</span><span class="fcnLiveValue" id="fcnLiveValue"></span><span id="fcnLiveBadge" hidden>'+fcnBadgeMarkup+'</span></div></div>'
+ html+=val(4+off,'วันเกิด',change)
  if(!change)html+=val('gender','เพศ')+val('marital','สถานภาพ')+val(8+off,'อาชีพ')+val('level','ระดับอาชีพ')+val('weight','น้ำหนัก')+val('height','ส่วนสูง')
  }
  if(kind!=='address')html+=(change?'':h('ข้อมูลการติดต่อ'))+val(5+off,change?'เบอร์โทรศัพท์มือถือ':'เบอร์ติดต่อหลัก',true)+val(6+off,'อีเมล')
@@ -1342,8 +1351,25 @@ function editor(){
  if(kind!=='person')$('editor').insertAdjacentHTML('afterbegin','<div class="coreInfo"><article>'+h('ข้อมูลส่วนตัว')+grid(['ประเภทข้อมูล','รายละเอียด'],[['ประเภทบุคคล',esc(old(off))],['ชื่อ-สกุล',esc(who)],['ประเภทบัตร',esc(old(2+off))],['เลขบัตร',esc(old(3+off))]],false)+'</article><article>'+h('ข้อมูลติดต่อ')+grid(['ประเภทข้อมูล','รายละเอียด'],[['เบอร์ติดต่อหลัก',esc(old(5+off))],['อีเมล',esc(old(6+off))]],false)+'</article></div>')
  }else if(kind!=='pdpa')$('view').firstElementChild.outerHTML=policyHeader(r)
  if(kind==='replace'&&off){
- const types=document.querySelectorAll('.fcnTypes button')
- types.forEach(btn=>btn.onclick=()=>types.forEach(b=>b.setAttribute('aria-pressed',b===btn)))
+ const types=document.querySelectorAll('.fcnTypes button'),card=$('f4'),cardType=$('f3'),initialType=cardType.value
+ const inputs=[card,$('ffirst'),$('flast')]
+ function refreshFcn(){
+  const individual=[...types].find(b=>b.getAttribute('aria-pressed')==='true')?.textContent==='บุคคลธรรมดา'
+  const unchanged=inputs.every(x=>x.value===x.defaultValue)&&cardType.value===initialType&&individual
+  const key=payerIdentityKey(card.value)
+  const supported=cardType.value==='บัตรประชาชน'
+  const supplied=supported&&/^\d{13}$/.test(key)
+  const checked=supported&&(unchanged||supplied)
+  const code=checked&&individual?(unchanged?memberCode(r):demoFcnRegistry.get(key)||''):''
+  const value=$('fcnLiveValue')
+  value.textContent=!supported?'ตัวอย่างนี้ตรวจเฉพาะบัตรประชาชน':checked?(code||'-'):'รอกรอกหมายเลขบัตรให้ครบ'
+  value.toggleAttribute('data-pending',!checked)
+  $('fcnLiveBadge').hidden=!code
+ }
+ types.forEach(btn=>btn.onclick=()=>{types.forEach(b=>b.setAttribute('aria-pressed',b===btn));refreshFcn()})
+ inputs.forEach(x=>x.addEventListener('input',refreshFcn))
+ cardType.addEventListener('change',refreshFcn)
+ refreshFcn()
  }
  if(kind==='car')$('f1').value=r.plate.split(' ')[0]
  if($('work')){
